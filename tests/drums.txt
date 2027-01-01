@@ -1,0 +1,329 @@
+usb unplug
+master 4096
+wait 6000
+# the drum machine: EDIT on the SEQ page, the drums chosen; there and back
+expect z 1
+tap SEQ
+expect td 1
+shot dm_seq.png
+tap EDIT
+expect Do 1
+shot dm_page.png
+tap EDIT
+expect Do 0
+tap EDIT
+expect Do 1
+expect Dx 0
+expect Dr 0
+# nothing plays: a drum struck by its black key is heard, and chosen
+key 3 down
+wait 60
+key 3 up
+expect Dr 1
+expect Dx 0
+wait 800
+# MOTORIK's snare: hard on the 5th; an empty step gives MY BEAT, its hit loud, then soft, then none
+expect Da4 3
+expect Da1 0
+key 2 down
+wait 60
+key 2 up
+expect Dx 1
+expect td 11
+expect Da1 3
+expect Da4 3
+key 2 down
+wait 60
+key 2 up
+expect Da1 1
+key 2 down
+wait 60
+key 2 up
+expect Da1 0
+shot dm_mine.png
+# held: K1 so many hits, K2 which way; letting go keeps it as loud
+key 7 down
+wait 300
+shot dm_hold.png
+turn K1 3 300
+turn K2 1
+expect Dh4 4
+expect Dg4 1
+# K3 CHANCE, K4 WHEN, SELECT NUDGE: they stop at both ends, and the drum in hand stays
+turn K3 1
+expect Dc4 1
+turn K3 5 200
+expect Dc4 3
+turn K3 -1
+turn K4 2 200
+expect Dw4 2
+turn K4 9 100
+expect Dw4 7
+turn K4 -1
+turn SELECT 1
+expect Dr 1
+expect Dm4 1
+turn SELECT 17 100
+expect Dm4 15
+turn SELECT -40 60
+expect Dm4 -15
+turn SELECT 12 100
+expect Dm4 -3
+expect Dc4 2
+expect Dw4 6
+expect Db 1
+shot dm_ratchet.png
+key 7 up
+wait 300
+shot dm_fine.png
+expect Da4 3
+expect Dh4 4
+turn K1 -3 300
+expect Db 1
+expect Dh4 4
+# held long, nothing turned: only looked at
+key 7 down
+wait 700
+key 7 up
+expect Da4 3
+# off and on again: one plain hit
+key 7 down
+wait 60
+key 7 up
+key 7 down
+wait 60
+key 7 up
+expect Da4 0
+key 7 down
+wait 60
+key 7 up
+expect Da4 3
+expect Dh4 1
+expect Dg4 0
+expect Dc4 0
+expect Dw4 0
+expect Dm4 0
+# BAR stops at both ends; the others are as they were
+turn K1 1
+expect Db 2
+expect Da20 3
+key 0 down
+wait 60
+key 0 up
+expect Da16 3
+expect Da0 0
+turn K1 9 300
+expect Db 4
+turn K1 -9 300
+expect Db 1
+# VOLUME, SOUND, TUNE of the one in hand
+turn K2 -1
+expect Dv 79
+turn K3 1
+expect Ds 2
+turn K4 -2 300
+expect Dt -2
+turn SELECT -1
+expect Dr 0
+expect Dv 80
+expect Ds 1
+expect Dt 0
+shot dm_kick.png
+# EDIT held: a length of its own by a white key; K2 all the way up: SAME
+press EDIT
+wait 400
+shot dm_box.png
+key 11 down
+wait 60
+key 11 up
+expect Dl 7
+turn K2 -1
+expect Dl 6
+turn K4 1
+shot dm_box2.png
+release EDIT
+expect Do 1
+expect Dl 6
+wait 1300
+shot dm_len.png
+# a step past its end does nothing
+key 26 down
+wait 60
+key 26 up
+expect Da15 0
+press EDIT
+wait 100
+turn K2 1
+expect Dl 7
+turn K2 20 200
+expect Dl 0
+release EDIT
+expect Do 1
+# this bar to all four: NO, this drum, or all of them
+key 2 down
+wait 200
+turn K1 2 100
+turn K3 1
+turn K4 1
+turn SELECT 2 100
+key 2 up
+expect Dm1 2
+expect Da17 0
+turn SELECT 1
+expect Dr 1
+key 2 down
+wait 60
+key 2 up
+expect Da17 0
+press EDIT
+wait 400
+turn K1 1
+expect Da17 0
+shot dm_copy.png
+release EDIT
+expect Da1 3
+expect Da17 3
+expect Da33 3
+expect Da49 3
+expect Do 1
+turn SELECT -1
+expect Dr 0
+expect Da17 0
+press EDIT
+wait 100
+turn K1 2 100
+turn K1 -5 100
+release EDIT
+expect Da17 0
+press EDIT
+wait 100
+turn K1 5 100
+release EDIT
+expect Da17 3
+expect Da49 3
+expect Dh49 3
+expect Dc49 1
+expect Dw49 1
+expect Dm49 2
+expect Do 1
+# it plays, and the hit that is new is heard as it comes
+tap PLAY
+wait 1000
+expect to 1
+shot dm_plays.png
+key 1 down
+wait 40
+key 1 up
+wait 1500
+tap PLAY
+wait 60
+expect Dn -1
+# in the list it is first; a built-in beat changed: first it asks
+tap EDIT
+turn K1 -1
+expect td 0
+turn K1 1
+expect td 11
+turn K1 1
+expect td 1
+turn K1 1
+expect td 2
+tap EDIT
+key 2 down
+wait 60
+key 2 up
+expect td 2
+shot dm_ask.png
+wait 400
+key 2 down
+wait 60
+key 2 up
+expect td 11
+expect Da1 3
+expect Ds 2
+# too late: it asks again
+tap EDIT
+turn K1 1
+tap EDIT
+turn K2 1
+expect td 1
+wait 3500
+turn K2 1
+expect td 1
+turn K2 1 100
+expect td 1
+wait 900
+turn K2 1
+expect td 11
+expect Ds 1
+expect Dv 81
+# none, and the first hit: an empty one, with MOTORIK's drums
+tap HOME
+tap SEQ
+turn K1 -1
+expect td 0
+tap EDIT
+shot dm_none.png
+key 0 down
+wait 60
+key 0 up
+wait 300
+key 0 down
+wait 60
+key 0 up
+expect td 11
+expect Da0 3
+expect Da8 0
+expect Ds 1
+# another preset, another instrument: it stays
+turn PRESET 1
+turn ALGO 1
+expect Da0 3
+expect td 11
+# in a slot, with the loops: others there, and back
+tap SAVE
+expect Jo 1
+expect Jd 0
+tap SAVE
+wait 200
+expect Do 1
+tap EDIT
+turn K1 1
+tap EDIT
+wait 200
+key 4 down
+wait 60
+key 4 up
+wait 400
+key 4 down
+wait 60
+key 4 up
+expect td 11
+expect Da8 3
+expect Da2 1
+tap SAVE
+turn SELECT 1
+turn PRESET -1
+expect Jd 1
+expect Jt 1
+tap SAVE
+wait 300
+expect td 11
+expect Da0 3
+expect Da2 0
+expect Da8 0
+wait 1500
+shot dm_loaded.png
+# and it is out: nothing is lost but MY BEAT
+reboot
+wait 6000
+tap SEQ
+expect td 1
+expect Dx 0
+tap SAVE
+expect Jd 1
+tap SAVE
+wait 300
+expect td 11
+expect Dx 1
+expect Da0 3

@@ -1,0 +1,6 @@
+platform/
+build/
+app/build/
+firmware.json
+__pycache__/
+*.fwsc

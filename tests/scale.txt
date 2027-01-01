@@ -1,0 +1,173 @@
+usb unplug
+master 4096
+wait 6000
+expect z 1
+# the scale: a tap on, off; held: which, the root, how hard
+expect jo 0
+tap EDIT
+expect jo 1
+wait 100
+shot s0_major.png
+tap EDIT
+expect jo 0
+press EDIT
+wait 400
+shot s1_box.png
+turn K1 1
+expect js 2
+expect jo 1
+expect k1 50
+turn K1 1
+key 9 down
+wait 60
+expect jr 2
+key 9 up
+spin K2 -20
+wait 400
+expect jp 80
+wait 100
+shot s2_sweden.png
+release EDIT
+expect jo 1
+wait 2000
+shot s3_home.png
+spin K1 4
+wait 95
+expect js 3
+expect k1 54
+press EDIT
+turn K1 -1
+turn K1 -1
+turn K1 -1
+turn K1 -1
+turn K1 -1
+turn K1 -1
+turn K1 15
+expect js 15
+turn K1 -1
+expect js 14
+wait 100
+shot s4_japan.png
+release EDIT
+# hold
+tap SEL
+wait 100
+expect jh 0
+shot s5_first.png
+midi TRS 90 40 60
+wait 100
+tap SEL
+wait 50
+expect jh 1
+midi TRS 80 40 00
+wait 1000
+expect jh 1
+shot s6_holding.png
+midi TRS 90 47 60
+wait 300
+midi TRS 80 47 00
+tap SEL
+wait 300
+expect jh 0
+# the envelope
+tap ENV
+expect page 6
+expect e3 100
+wait 100
+shot e0_own.png
+spin K1 20
+wait 400
+spin K1 20
+wait 400
+spin K2 12
+wait 240
+spin K3 -20
+wait 400
+spin K3 -20
+wait 400
+spin K4 20
+wait 400
+spin K4 20
+wait 400
+expect e1 40
+expect e2 52
+expect e3 60
+expect e4 40
+wait 100
+shot e1_set.png
+# the arp
+tap ARP
+expect page 7
+expect gp 0
+wait 100
+shot a0_off.png
+expect gc 0
+turn K1 1
+expect gp 1
+expect gc 0
+turn K1 13
+expect gc 6
+turn K1 -13
+turn K1 1
+turn K1 1
+turn K1 1
+turn K1 1
+expect gc 4
+turn K2 1
+expect gp 2
+turn K2 1
+expect gp 3
+turn K4 1
+expect go 2
+turn K3 -1
+expect gr 2
+expect gl 60
+midi TRS 90 40 60
+wait 1500
+expect gn 10
+shot a1_updown.png
+midi TRS 80 40 00
+wait 200
+expect gn 0
+press SAVE
+wait 900
+release SAVE
+wait 100
+shot a2_save.png
+tap SAVE
+expect preset 34
+turn PRESET -16
+expect gp 0
+expect gc 0
+expect e3 100
+expect jo 0
+turn PRESET 16
+expect gp 3
+expect js 14
+expect jr 2
+expect e1 40
+wait 6000
+reboot
+wait 2200
+wait 1500
+expect gp 3
+expect go 2
+expect gl 60
+expect gc 4
+expect js 14
+expect jp 80
+expect jo 1
+expect e4 40
+expect differs 0
+tap GLO
+turn SELECT 1
+turn K1 1
+tap GLO
+press EDIT
+wait 400
+shot s7_dark.png
+release EDIT
+expect jo 1
+tap ARP
+wait 100
+shot a3_dark.png

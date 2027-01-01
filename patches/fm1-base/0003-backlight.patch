@@ -1,0 +1,153 @@
+tadpole: plat_backlight, the screen's brightness, as it is in fm1-base from a40f9e8 on (MPL-2.0, Copyright (C) 2026 Charles Vestal): brought back to the commit
+TADPOLE is built on, so that nothing else changes. TADPOLE's own: enter_uboot lights the screen first. Applies after 0002.
+
+--- a/include/plat.h
++++ b/include/plat.h
+@@ -104,6 +104,17 @@
+  * while plat_play_red(1) */
+ void plat_leds(uint32_t buttons, uint32_t keys);
+ void plat_glow(int on);
++/* The screen's backlight: lit on `level` of every 16 ticks of the 10 kHz scan, PLAT_BACKLIGHT_MIN (4, a quarter) ..
++ * PLAT_BACKLIGHT_FULL (16, the default); a level outside is taken as the nearest. No lower level and no off: the FM-1's
++ * backlight driver latches off when it is dark for over ~0.5 ms, until a power-off. It dims without a colour shift and
++ * costs the keys nothing. For a GLOBAL setting such as 25 / 50 / 75 / 100 %, use 4, 8, 12, 16 and save it with the
++ * app's settings: the platform keeps no level, and every start is full until the app sets one. The crash screen is
++ * always full. The host simulator keeps it (expect backlight), the browser emulator dims its screen with it. Only with
++ * fm1.toml backlight = true (FM1B_BACKLIGHT); without it the screen is always full and plat_backlight does nothing */
++#define PLAT_BACKLIGHT_MIN 4u
++#define PLAT_BACKLIGHT_FULL 16u
++void plat_backlight(uint32_t level);
++uint32_t plat_backlight_level(void);
+ void plat_play_red(int red);
+ 
+ /* MIDI: 4-byte USB-MIDI event packets (byte 0 = cable / CIN, then status, data 1, data 2). In from USB, the TRS jack
+--- a/device/plat_fm1.c
++++ b/device/plat_fm1.c
+@@ -5,6 +5,42 @@
+ 
+ uint32_t plat_ms(void) { return fm1_ms; }
+ 
++/* The backlight's brightness (plat_backlight): PA2 switched by the 10 kHz TIMER5 tick (bl_tick, main_fm1.c), lit on
++ * `level` of every 16 ticks. The ticks are taken in bit-reversed order (0 8 4 12 2 10 ...), so the lit ticks are spread
++ * as evenly as can be: at level 8 the light flips every tick (5 kHz), at level 4 it is dark for 3 ticks in 4. Full
++ * current while lit, so the colour does not shift. PA2 is written in the tick (every tick while dimmed, never at full),
++ * so no other write of port A races with it; the panel's own init (fm1_lcd_hw_init) lights it, and bl_lit follows.
++ * The FM-1's backlight driver latches off when PA2 stays dark for more than about half a millisecond (level 2's 0.7 ms
++ * gaps did, on the user's unit, 2026-12-06), and only a power-off brings it back, not a restart or a panel init. So:
++ * no level under PLAT_BACKLIGHT_MIN (4: gaps of 0.3 ms), and wherever the tick stops (a flash window, unity.c
++ * FM1_FLASH_ENTER; the radio's start, radio.c; a crash) PA2 is lit first. */
++#if FM1B_BACKLIGHT
++static volatile uint8_t bl_level = PLAT_BACKLIGHT_FULL, bl_lit = 1;
++static uint8_t bl_ph;
++static const uint8_t bl_rev[16] = {0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15};
++
++void plat_backlight(uint32_t level)
++{
++    bl_level = (uint8_t)(level > PLAT_BACKLIGHT_FULL ? PLAT_BACKLIGHT_FULL
++                         : level < PLAT_BACKLIGHT_MIN ? PLAT_BACKLIGHT_MIN : level);
++}
++uint32_t plat_backlight_level(void) { return bl_level; }
++
++static inline void bl_tick(void)                    /* TIMER5's ISR, every tick */
++{
++    uint32_t lv = bl_level, want;
++    bl_ph = (uint8_t)((bl_ph + 1u) & 15u);
++    want = bl_rev[bl_ph] < lv;
++    if (lv < PLAT_BACKLIGHT_FULL || !bl_lit) {     /* dimming: every tick (a flash window may have lit it); full: once */
++        fm1_lcd_backlight(want);
++        bl_lit = (uint8_t)want;
++    }
++}
++#else
++void plat_backlight(uint32_t level) { (void)level; }   /* (fm1.toml backlight off: always full) */
++uint32_t plat_backlight_level(void) { return PLAT_BACKLIGHT_FULL; }
++#endif
++
+ /* remote control over USB-MIDI (main_fm1.c remote_frame, tools/fm1_remote.py): buttons and keys held, turns and
+  * MASTER, added to the panel's own, so a program can drive the app as a player would */
+ static struct {
+--- a/device/unity.c
++++ b/device/unity.c
+@@ -123,6 +123,15 @@
+ #define FL_ERASE_SLICED FM1B_ERASE_SLICED
+ static uint32_t flash_held;               /* erases that held the sound for the whole erase (plat_flash_held) */
+ #define FL_ERASE_HELD() (flash_held++)
++#ifndef FM1B_BACKLIGHT
++#define FM1B_BACKLIGHT 0          /* 1: the screen's brightness (fm1.toml backlight = true: plat_backlight); 0: always
++                                   * full, plat_backlight does nothing, and none of its code is built */
++#endif
++#if FM1B_BACKLIGHT
++/* the backlight lit in every flash window (interrupts off: the tick that dims it stops, perhaps with it dark, and a dark
++ * spell of over ~0.5 ms latches the FM-1's backlight driver off until a power-off; plat_fm1.c plat_backlight) */
++#define FM1_FLASH_ENTER() fm1_lcd_backlight(1)
++#endif
+ #include "fm1_flash.h"
+ #include "fm1_xip.h"
+ #include "fm1_perf.h"
+--- a/device/main_fm1.c
++++ b/device/main_fm1.c
+@@ -258,6 +258,9 @@
+ #endif
+         t5_prev = now;
+     }
++#if FM1B_BACKLIGHT
++    bl_tick();                                      /* the backlight's brightness (plat_fm1.c plat_backlight) */
++#endif
+     fm1b_dbg.timer_irqs++;
+     if (fm1b_dbg.in_audio)
+         fm1b_dbg.nested++;
+@@ -1230,6 +1233,7 @@
+     app_fault(c);                                   /* the app's first (its second core: given up, or this is it) */
+ #endif
+     fm1_audio_stop();
++    fm1_lcd_backlight(1);                           /* full: the tick that dims it has stopped, perhaps with it dark */
+     lcd_fill(0, 0, 240, 240, RGB(160, 0, 0));
+     sys_box(0, 8, 240, SYS_S, APP_NAME " CRASH", C_WHITE, 1);
+     hexs(b, c->vec);
+@@ -1306,6 +1310,7 @@
+ 
+ static void enter_uboot(const char *why)
+ {
++    plat_backlight(PLAT_BACKLIGHT_FULL);            /* (tadpole) the tick that dims it stops: lit first */
+     update_sysex_end();
+     {
+         uint32_t f = irq_save();
+--- a/host/plat_host.c
++++ b/host/plat_host.c
+@@ -292,6 +292,15 @@
+ int plat_battery_charging(void) { return 0; }   /* (the host and the emulator: on the cell) */
+ #endif
+ #ifdef APP_DIM_LEVELS
++static uint32_t host_bl = PLAT_BACKLIGHT_FULL;   /* plat_backlight's level (expect backlight) */
++void plat_backlight(uint32_t level)
++{
++#if !FM1B_BACKLIGHT
++    return;                                      /* (fm1.toml backlight off: always full, as on the FM-1) */
++#endif
++    host_bl = level > PLAT_BACKLIGHT_FULL ? PLAT_BACKLIGHT_FULL : level < PLAT_BACKLIGHT_MIN ? PLAT_BACKLIGHT_MIN : level;
++}
++uint32_t plat_backlight_level(void) { return host_bl; }
+ static uint32_t dim_ns_app, dim_glow;   /* plat_dim_ns's pulse (0: the glow's); the glow plat_lights last got */
+ void plat_dim_ns(uint32_t ns)           /* clamped as the FM-1's scan takes it: 500 .. 4,000 */
+ {
+@@ -2857,6 +2866,8 @@
+     else if (!strcmp(what, "battery_raw"))          /* plat_battery_raw: the battery's reading (the host's: full) */
+         got = (int)plat_battery_raw();
+ #endif
++    else if (!strcmp(what, "backlight"))            /* plat_backlight's level, 0 .. 16 */
++        got = (int)host_bl;
+ #ifdef APP_DIM_LEVELS
+     else if (!strcmp(what, "dim_ns"))               /* the dim pulse (plat_dim_ns, else the glow's), ns */
+         got = (int)dim_pulse();
+--- a/tools/build.py
++++ b/tools/build.py
+@@ -2034,7 +2034,8 @@
+     """the optional parts an fm1.toml turns on that need no SDK: the same on the device, the host and the web"""
+     flags = [f"-D{flag}=1" for key, flag in (("mirror", "FM1B_MIRROR"), ("backup", "FM1B_BACKUP"), ("cpu2", "FM1B_CPU2"), ("usb_host", "FM1B_USB_HOST"), ("msc", "FM1B_MSC"), ("sd", "FM1B_SD"),
+                                            ("resources", "FM1B_RES"), ("lcd_panel", "FM1B_LCD_PANEL"), ("xdata2", "FM1B_XDATA2"),
+-                                           ("headphones", "FM1B_HEADPHONES"), ("companion", "FM1B_COMPANION"))
++                                           ("headphones", "FM1B_HEADPHONES"), ("companion", "FM1B_COMPANION"),
++                                           ("backlight", "FM1B_BACKLIGHT"))
+             if (CONF.get(key, key in OPT_ON) and os.environ.get(flag) != "0") or os.environ.get(flag) == "1"]   # (FM1B_MIRROR=1: a build with it, fm1.toml as it is; FM1B_BACKUP=0: without)
+     if cache_ram_ways():
+         flags.append(f"-DFM1B_CACHE_RAM={cache_ram_ways()}")   # (the host and the web: plat_cache_ram's stand-in)

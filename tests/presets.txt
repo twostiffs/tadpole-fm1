@@ -1,0 +1,431 @@
+usb unplug
+master 4096
+wait 2500
+# the sixteen built-in ones, none of them on a scale; each shows its name
+expect npre 17
+expect jo 0
+expect js 1
+expect sound 0
+expect k1 58
+expect f1 11
+expect f2 0
+expect f3 0
+expect nm 1
+turn PRESET 1
+expect jo 0
+expect js 1
+expect sound 7
+expect k1 52
+expect f1 2
+expect f2 12
+expect f3 0
+expect nm 2
+wait 100
+shot p02.png
+turn PRESET 1
+expect jo 0
+expect js 1
+expect sound 14
+expect k1 46
+expect f1 2
+expect f2 4
+expect f3 0
+expect nm 3
+turn PRESET 1
+expect jo 0
+expect js 1
+expect sound 1
+expect k1 84
+expect f1 7
+expect f2 1
+expect f3 0
+expect nm 4
+turn PRESET 1
+expect jo 0
+expect js 1
+expect sound 8
+expect k1 40
+expect f1 11
+expect f2 4
+expect f3 0
+expect nm 5
+turn PRESET 1
+expect jo 0
+expect js 1
+expect sound 13
+expect k1 68
+expect f1 6
+expect f2 8
+expect f3 1
+expect nm 6
+turn PRESET 1
+expect jo 0
+expect js 1
+expect sound 4
+expect k1 54
+expect f1 11
+expect f2 1
+expect f3 0
+expect nm 7
+turn PRESET 1
+expect jo 0
+expect js 1
+expect sound 10
+expect k1 24
+expect f1 2
+expect f2 3
+expect f3 0
+expect nm 8
+turn PRESET 1
+expect jo 0
+expect js 1
+expect sound 0
+expect k1 42
+expect f1 9
+expect f2 12
+expect f3 0
+expect nm 9
+turn PRESET 1
+expect jo 0
+expect js 1
+expect sound 3
+expect k1 52
+expect f1 5
+expect f2 12
+expect f3 0
+expect nm 10
+turn PRESET 1
+expect jo 0
+expect js 1
+expect sound 12
+expect k1 28
+expect f1 8
+expect f2 12
+expect f3 0
+expect nm 11
+turn PRESET 1
+expect jo 0
+expect js 1
+expect sound 2
+expect k1 60
+expect f1 10
+expect f2 4
+expect f3 0
+expect nm 12
+turn PRESET 1
+expect jo 0
+expect js 1
+expect sound 6
+expect k1 52
+expect f1 6
+expect f2 1
+expect f3 4
+expect nm 13
+turn PRESET 1
+expect jo 0
+expect js 1
+expect sound 15
+expect k1 0
+expect f1 6
+expect f2 1
+expect f3 4
+expect nm 14
+wait 100
+shot p14.png
+turn PRESET 1
+expect jo 0
+expect js 1
+expect sound 5
+expect k1 58
+expect f1 1
+expect f2 0
+expect f3 0
+expect nm 15
+turn PRESET 1
+expect jo 0
+expect js 1
+expect sound 9
+expect k1 80
+expect f1 1
+expect f2 4
+expect f3 0
+expect nm 16
+expect preset 16
+expect differs 0
+# 17, to begin from: a sine and nothing else
+turn PRESET 1
+expect preset 17
+expect nm 17
+expect sound 10
+expect k1 0
+expect k2 0
+expect k3 100
+expect f1 0
+expect f2 0
+expect f3 0
+expect l1 0
+expect l2 0
+expect wu 0
+expect gp 0
+expect qa 0
+expect jo 0
+expect differs 0
+wait 100
+shot n1_tabula.png
+turn PRESET -1
+expect preset 16
+# SAVE on a built-in one: always a new one, for the built-in ones stay as they are; there is none of mine to replace or delete
+spin K1 -20
+wait 400
+expect k1 60
+expect differs 1
+tap SAVE
+expect ym 1
+expect target 18
+wait 100
+shot s0_only_new.png
+turn SELECT 1
+expect ym 1
+turn SELECT -1
+turn K1 -1
+expect ym 1
+turn PRESET 1
+expect target 18
+turn PRESET -1
+expect target 18
+tap HOME
+expect npre 17
+tap SAVE
+tap SAVE
+expect preset 18
+expect npre 18
+expect differs 0
+# (a new one has no name)
+expect nm 0
+wait 100
+shot n0_none.png
+# the one it was made from is as it was
+turn PRESET -2
+expect preset 16
+expect k1 80
+expect nm 16
+# a built-in one plays, and there is one of mine: replace, new, delete, of mine only
+turn PRESET -1
+tap SAVE
+expect ym 1
+expect target 19
+turn SELECT -1
+expect ym 0
+expect target 18
+turn PRESET 1
+expect target 19
+expect ym 1
+turn PRESET -1
+expect target 18
+expect ym 0
+turn PRESET -1
+turn PRESET -1
+expect target 18
+turn SELECT 1
+turn SELECT 1
+expect ym 2
+expect target 18
+turn PRESET 1
+expect target 18
+wait 100
+shot s1_mine.png
+tap HOME
+# a second of mine, and a third; the first is deleted while the third plays: they move up, and it plays on
+turn PRESET 3
+expect preset 18
+spin K1 4
+wait 95
+expect k1 64
+tap SAVE
+expect ym 0
+expect target 18
+turn SELECT 1
+expect ym 1
+tap SAVE
+expect preset 19
+turn ALGO 1
+tap SAVE
+turn SELECT 1
+tap SAVE
+expect preset 20
+spin K1 -8
+wait 160
+tap SAVE
+turn SELECT 1
+turn SELECT 1
+expect ym 2
+expect target 20
+turn PRESET -2
+expect target 18
+wait 100
+shot s2_delete.png
+tap SAVE
+expect page 0
+expect npre 19
+expect preset 19
+expect sound 14
+expect differs 1
+wait 100
+shot s3_deleted.png
+# (its change waited, under its new number)
+turn PRESET -18
+expect preset 1
+expect nm 1
+turn PRESET 18
+expect preset 19
+expect differs 1
+# the one that plays: the one after it comes, or the last
+tap SAVE
+turn SELECT 1
+wait 60
+turn SELECT 1
+expect target 19
+tap SAVE
+expect npre 18
+expect preset 18
+expect k1 64
+expect differs 0
+reboot
+wait 2200
+expect npre 18
+expect preset 18
+expect k1 64
+# nobody answers: nothing is gone
+tap SAVE
+turn SELECT 1
+wait 60
+turn SELECT 1
+wait 10200
+expect page 0
+expect npre 18
+# the last of mine gone: the built-in ones stay
+tap SAVE
+turn SELECT 1
+wait 60
+turn SELECT 1
+tap SAVE
+expect npre 17
+expect preset 17
+expect sound 10
+expect k1 0
+expect nm 17
+expect differs 0
+# SELECT, how much of the effects: like a volume, of no preset. It stays from preset to preset, and says so; it is at 100 when the power comes on
+spin SELECT -20
+wait 400
+spin SELECT -20
+wait 400
+expect wm 60
+expect differs 0
+wait 100
+shot e0_select.png
+wait 4000
+turn PRESET -16
+expect preset 1
+expect wm 60
+expect differs 0
+wait 100
+shot e1_stays.png
+# (what is saved is the preset at full: the same sound with SELECT where it is)
+tap SAVE
+tap SAVE
+expect preset 18
+expect wm 60
+expect differs 0
+wait 4000
+reboot
+wait 2200
+expect preset 18
+expect wm 100
+expect f1 11
+expect x1 58
+turn PRESET -2
+expect preset 16
+# RESET: a short press is no yes, HOME is no
+tap GLO
+turn SELECT 1
+wait 60
+turn SELECT 1
+wait 60
+turn K1 1
+expect sy 2
+turn SELECT 1
+wait 60
+turn K1 1
+turn SELECT 1
+wait 60
+turn K1 1
+expect wd 4
+turn SELECT 1
+wait 60
+shot r0_row.png
+turn K1 1
+expect page 8
+turn PRESET 1
+turn ALGO 1
+expect preset 16
+expect sound 9
+wait 100
+press SAVE
+wait 1000
+shot r1_ask.png
+release SAVE
+wait 1500
+expect page 8
+expect npre 18
+tap HOME
+expect page 0
+expect npre 18
+press OCT+
+spin K1 5
+wait 400
+turn K2 1
+release OCT+
+expect wt 5
+press PLAY
+turn K1 5
+spin K2 8
+wait 160
+release PLAY
+press SEL
+spin K1 -8
+wait 160
+release SEL
+tap GLO
+expect yr 5
+turn K1 1
+press SAVE
+wait 2100
+release SAVE
+expect page 0
+expect npre 17
+expect preset 1
+expect nm 1
+expect sound 0
+expect differs 0
+expect out 0
+expect theme 0
+expect sy 1
+expect wl 2
+expect wd 3
+# (and the drums are as they were: no loop comes with it)
+expect bpm 120
+expect td 1
+expect ws 0
+expect wt 0
+expect wp 0
+expect wv 100
+expect wo 0
+wait 100
+shot r2_new.png
+reboot
+wait 2200
+expect npre 17
+expect wd 3# and nothing of the built-in ones ever was: 1 is there to be heard
+expect preset 1
+expect npre 17

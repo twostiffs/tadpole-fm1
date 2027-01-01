@@ -1,0 +1,152 @@
+usb unplug
+master 4096
+# the start-up: a button ends it, and does only that
+expect yi 1
+wait 100
+tap FX
+expect yi 0
+expect page 0
+expect z 1
+wait 700
+# FX held for a second: off as it is let go, for its box is to be read; on again
+press FX
+wait 900
+expect page 0
+expect wb 1
+shot h0_box.png
+wait 1500
+expect wn 43
+shot h0_box2.png
+release FX
+expect wn 42
+expect wb 0
+expect page 0
+wait 60
+shot h1_home.png
+press FX
+wait 1100
+release FX
+expect wn 43
+expect x1 40
+# half a second: nothing is switched; nor with a knob turned, whichever
+press FX
+wait 600
+release FX
+expect wn 43
+expect page 0
+press FX
+wait 600
+turn K2 1
+wait 900
+release FX
+expect wn 43
+expect x1 40
+expect page 0
+press ARP
+turn SELECT 1
+wait 1200
+release ARP
+expect wn 43
+expect wm 100
+# a tap goes there, and back
+tap LFO
+expect page 4
+tap LFO
+expect page 0
+# nothing to switch: it says so
+press LFO
+wait 1100
+wait 60
+shot h2_no_lfo.png
+release LFO
+expect wn 43
+press ENV
+wait 1100
+wait 60
+shot h3_no_env.png
+release ENV
+expect wn 43
+# all five
+press LFO
+turn K1 1
+release LFO
+expect l1 1
+press LFO
+wait 1100
+release LFO
+expect wn 41
+press LFO
+wait 1100
+release LFO
+expect wn 43
+press ENV
+spin K1 8
+wait 160
+release ENV
+expect e1 8
+press ENV
+wait 1100
+release ENV
+expect wn 35
+expect e1 8
+press ENV
+wait 1100
+release ENV
+expect wn 43
+tap FX
+tap FX
+expect page 5
+press FX
+wait 1100
+release FX
+expect page 5
+tap FX
+expect page 0
+expect wn 47
+press ARP
+wait 1100
+release ARP
+expect wn 63
+wait 60
+shot h4_all.png
+# on its own page, the second of FX: the slicer, and it stays there
+tap FX
+tap FX
+expect page 5
+press FX
+wait 1100
+release FX
+expect page 5
+expect wn 59
+# EDIT with it does what it does on that page, and is a look
+press FX
+tap EDIT
+wait 1200
+release FX
+expect qf 1
+expect wn 59
+expect page 5
+tap FX
+tap FX
+expect page 1
+# off, and an effect picked: on again
+press FX
+wait 1100
+release FX
+expect wn 58
+turn K1 1
+expect wn 59
+wait 4500
+reboot
+wait 100
+expect yi 1
+wait 2100
+expect yi 0
+expect wn 59
+# a knob, a key end it as well, and do what they do
+reboot
+wait 600
+key 5 down
+wait 30
+expect yi 0
+key 5 up

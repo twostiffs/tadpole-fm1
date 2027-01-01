@@ -1,0 +1,26 @@
+tadpole: a restore over USB asks for SAVE as yes, not SEL, as the rest of TADPOLE does. Applies after 0004. Tadpole's own lines: MPL-2.0 or GPL-3.0-only, Copyright (C) 2026 twostiffs.
+
+--- a/device/unity.c	2026-12-27 22:08:21.856591311 +0000
++++ b/device/unity.c	2026-12-27 22:08:21.866314129 +0000
+@@ -519,17 +519,17 @@
+     sys_box(0, 92, 240, SYS_S, "RESTORE", C_WHITE, 1);
+     sys_box(0, 124, 240, SYS_S, b, C_HI, 1);
+ }
+-static int rs_ask(void)                             /* SEL yes, HOME no, playing / 60 s: their own (RS_ASK_*). The hand's buttons only */
++static int rs_ask(void)                             /* SAVE yes, HOME no, playing / 60 s: their own (RS_ASK_*). The hand's buttons only */
+ {
+     uint32_t t0 = fm1_ms, was = plat_buttons() & ~mirror_in_buttons() & ~remote.btn;
+-    rs_screen("RESTORE FROM USB?", "SEL yes   HOME no");
++    rs_screen("RESTORE FROM USB?", "SAVE yes   HOME no");
+     sys_box(0, 156, 240, SYS_S, APP_BACKUP_WHAT, C_GRAY, 1);
+-    ann_say("Restore from USB? It " APP_BACKUP_WHAT ". SEL: yes. HOME: no.", 0, ANN_NOW | ANN_KEEP);
++    ann_say("Restore from USB? It " APP_BACKUP_WHAT ". SAVE: yes. HOME: no.", 0, ANN_NOW | ANN_KEEP);
+     while (fm1_ms - t0 < 60000u) {
+         uint32_t b = plat_buttons() & ~mirror_in_buttons() & ~remote.btn, down = b & ~was;
+         fm1_wdt_feed();
+         was = b;
+-        if (down >> B_SEL & 1u)
++        if (down >> B_SAVE & 1u)
+             return 1;
+         if (down >> B_HOME & 1u)
+             return RS_ASK_HOME;

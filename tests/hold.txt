@@ -1,0 +1,187 @@
+usb unplug
+master 4096
+wait 6000
+expect z 1
+expect bpm 120
+expect k1 50
+press PLAY
+wait 300
+turn K1 1
+expect bpm 121
+wait 200
+turn K1 1
+wait 200
+turn K1 1
+expect bpm 123
+expect k1 50
+wait 100
+shot r1_home.png
+release PLAY
+spin K1 4
+wait 95
+expect k1 54
+expect bpm 123
+# taps while it is held; and K1 after them, from there
+wait 3000
+press PLAY
+tap REC
+wait 419
+tap REC
+expect bpm 120
+turn K1 -1
+expect bpm 119
+wait 200
+turn K1 1
+wait 200
+turn K1 1
+wait 200
+turn K1 1
+expect bpm 122
+release PLAY
+expect to 0
+# the FX page: the effect stays; the notes follow
+wait 3000
+tap FX
+turn SELECT 1
+turn K1 1
+expect f2 1
+expect ms 492
+press PLAY
+wait 200
+turn K1 -1
+wait 200
+turn K1 -1
+expect bpm 120
+expect f2 1
+expect ms 500
+wait 100
+shot r2_fx.png
+release PLAY
+# the settings: the tempo, whichever row
+tap GLO
+turn SELECT -5
+press PLAY
+wait 200
+turn K1 1
+expect bpm 121
+expect out 0
+wait 100
+shot r3_set.png
+release PLAY
+tap GLO
+# fast, to the ends
+press PLAY
+turn K1 40
+turn K1 40
+expect bpm 240
+turn K1 -40
+turn K1 -40
+turn K1 -40
+expect bpm 40
+release PLAY
+wait 6000
+reboot
+wait 2200
+wait 1500
+expect bpm 40
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+press PLAY
+turn K1 1
+expect mbpm 100
+expect bpm 40
+release PLAY

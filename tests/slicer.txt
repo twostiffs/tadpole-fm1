@@ -1,0 +1,111 @@
+usb unplug
+master 4096
+wait 6000
+expect z 1
+key 12 down
+wait 300
+# the second page of FX: FX again
+tap FX
+expect page 1
+wait 100
+shot q00_fx.png
+tap FX
+expect page 5
+expect qa 0
+wait 200
+shot q0_off.png
+key 12 up
+# a black key: a pattern, and it is on
+key 13 down
+wait 50
+key 13 up
+expect qs 21065
+wait 2300
+midi TRS 90 40 60
+wait 700
+shot q1_trance.png
+midi TRS 80 40 00
+# a white one: a step
+key 0 down
+wait 50
+key 0 up
+spin K2 -20
+wait 400
+expect qa 80
+spin K4 -20
+wait 400
+expect qe 60
+turn K3 1
+expect qr 3
+turn SELECT -4
+expect ql 12
+tap EDIT
+expect qf 1
+wait 200
+shot q2_edit.png
+key 26 down
+wait 50
+key 26 up
+expect ql 16
+turn SELECT -8
+expect ql 8
+expect differs 1
+press SAVE
+wait 900
+release SAVE
+wait 100
+shot q3_save.png
+tap SAVE
+expect preset 34
+turn PRESET -17
+expect qa 0
+expect ql 16
+expect qs 21845
+turn PRESET 17
+expect qa 80
+expect ql 8
+wait 4000
+reboot
+wait 2200
+wait 1500
+expect qa 80
+expect qe 60
+expect qr 3
+expect qf 1
+expect differs 0
+# an LFO on its edge
+tap LFO
+turn K1 15
+expect l1 15
+wait 100
+shot q4_lfo.png
+tap FX
+tap FX
+# off, and what it was is kept
+press FX
+wait 1100
+release FX
+expect page 5
+expect qa 0
+expect qr 3
+press FX
+wait 1100
+release FX
+expect qa 80
+expect page 5
+tap GLO
+turn SELECT 1
+turn K1 1
+tap FX
+tap FX
+key 3 down
+wait 50
+key 3 up
+wait 2200
+shot q5_dark.png
+# the keys sing again elsewhere; and FX once more goes home
+tap FX
+key 12 down
+wait 300
+expect page 0
+key 12 up

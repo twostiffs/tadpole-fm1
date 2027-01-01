@@ -1,0 +1,413 @@
+# The screens MANUAL.md's pictures show (tools/manual/make.sh runs this in the simulator)
+usb unplug
+master 4096
+wait 16000
+# three presets of one's own, for the pictures' numbers
+turn PRESET 2
+turn K1 3
+tap SAVE
+tap SAVE
+expect preset 18
+turn PRESET -17 200
+expect preset 1
+turn K1 3
+tap SAVE
+tap SAVE
+expect preset 19
+turn PRESET -10
+expect preset 9
+turn K1 3
+tap SAVE
+tap SAVE
+expect preset 20
+turn PRESET -14 200
+expect preset 6
+wait 300
+# TOYS ARE LOST has three effects, and LFOs on its battery and its tremolo; the arpeggio, the slicer on, a note held: something of everything
+expect v0 1
+expect v2 2
+press ARP
+wait 1100
+release ARP
+tap FX
+tap FX
+expect page 5
+press FX
+wait 1100
+release FX
+tap FX
+expect page 0
+wait 100
+midi TRS 90 40 60
+wait 100
+tap SEL
+wait 50
+midi TRS 80 40 00
+wait 2720
+shot main.png
+press FX
+wait 400
+turn K3 1
+wait 60
+turn K4 3
+wait 60
+shot box_fx.png
+turn K3 -1
+wait 60
+turn K4 -3
+release FX
+expect K3 0
+expect K4 0
+press PLAY
+wait 500
+shot box_play.png
+release PLAY
+expect to 0
+press REC
+wait 500
+shot box_rec.png
+release REC
+expect te 0
+press SEL
+wait 500
+shot box_sel.png
+release SEL
+press OCT+
+wait 500
+shot box_oct.png
+release OCT+
+press EDIT
+turn K1 1
+tapkey 7
+expect js 2
+expect jr 0
+wait 500
+shot box_edit.png
+release EDIT
+wait 2500
+tap FX
+wait 2000
+shot fx.png
+tap FX
+tap LFO
+wait 2000
+shot lfo.png
+tap LFO
+tap ARP
+wait 2000
+shot arp.png
+tap ARP
+tap ENV
+turn K1 20
+turn K2 5
+turn K3 -10
+turn K4 12
+wait 2000
+shot env.png
+tap ENV
+turn K1 8
+turn K3 15
+turn K4 50
+wait 2000
+shot fenv.png
+tap ENV
+# ACID's accents: with ACID, and its own preset's sound back after that
+turn PRESET 8 200
+wait 300
+expect sound 15
+tap ENV
+tap ENV
+tap ENV
+expect page 13
+wait 2600
+shot acc.png
+tap ENV
+turn PRESET -8 200
+wait 300
+expect preset 6
+tap FX
+tap FX
+turn K1 4
+wait 2000
+expect qs 56797
+shot slicer.png
+tap FX
+# one of one's own plays
+tap SAVE
+tap SAVE
+expect preset 21
+tap SAVE
+wait 200
+shot save1.png
+turn SELECT 1
+wait 200
+shot save2.png
+turn SELECT 1
+wait 200
+shot save3.png
+tap HOME
+wait 200
+tap GLO
+wait 1500
+shot glo.png
+tap GLO
+# the effects' pictures, one after another in the first of preset 1's three places
+wait 200
+turn PRESET -30 30
+wait 200
+expect preset 1
+tap FX
+turn K1 1
+tap HOME
+wait 2600
+shot ic_fuzz.png
+tap FX
+turn K1 1
+tap HOME
+wait 2600
+shot ic_cass.png
+tap FX
+turn K1 1
+tap HOME
+wait 2600
+shot ic_grain.png
+tap FX
+turn K1 1
+tap HOME
+wait 2600
+shot ic_reso.png
+tap FX
+turn K1 -20 60
+tap HOME
+wait 2600
+shot ic_none.png
+tap FX
+turn K1 1
+tap HOME
+wait 2600
+shot ic_delay.png
+tap FX
+turn K1 1
+tap HOME
+wait 2600
+shot ic_tape.png
+tap FX
+turn K1 1
+tap HOME
+wait 2600
+shot ic_reverb.png
+tap FX
+turn K1 1
+tap HOME
+wait 2600
+shot ic_galaxy.png
+tap FX
+turn K1 1
+tap HOME
+wait 2600
+shot ic_back.png
+tap FX
+turn K1 1
+tap HOME
+wait 2600
+shot ic_lofi.png
+tap FX
+turn K1 1
+tap HOME
+wait 2600
+shot ic_chorus.png
+tap FX
+turn K1 1
+tap HOME
+wait 2600
+shot ic_trem.png
+tap FX
+turn K1 1
+tap HOME
+wait 2600
+shot ic_drive.png
+# the battery's
+wait 2500
+shot b_full.png
+expect u2 1
+wait 2500
+shot b_low.png
+expect u0 1
+wait 2500
+shot b_empty.png
+# the other themes, on a note
+expect u3 1
+turn PRESET 14 200
+expect preset 15
+tap GLO
+turn SELECT 1
+turn K1 1
+expect theme 3
+tap GLO
+wait 2500
+midi TRS 90 40 60
+wait 700
+shot th_meter.png
+midi TRS 80 40 00
+tap GLO
+turn K1 1
+expect theme 2
+tap GLO
+turn PRESET -13 200
+expect preset 2
+wait 2500
+midi TRS 90 40 60
+wait 700
+shot th_ink.png
+
+midi TRS 80 40 00
+# the sequencer: a beat and two loops, its page, the mixer and the slots
+tap GLO
+turn K1 1
+expect theme 0
+tap GLO
+turn PRESET 12 200
+expect preset 14
+wait 60
+tap SEQ
+wait 300
+turn K1 1
+wait 60
+turn SELECT 1
+wait 60
+tap REC
+wait 2100
+expect te 1
+key 0 down
+wait 300
+key 0 up
+wait 200
+key 7 down
+wait 300
+key 7 up
+wait 200
+key 12 down
+wait 200
+key 12 up
+wait 1500
+expect te 0
+turn SELECT -1
+wait 2500
+shot sq_drums.png
+# the drum machine: ROCK, a little changed
+tap EDIT
+key 3 down
+key 3 up
+wait 1500
+key 11 down
+wait 50
+key 11 up
+key 11 down
+wait 50
+key 11 up
+key 24 down
+turn K1 3 300
+turn K2 1
+turn K3 1
+wait 60
+shot dm_hold.png
+key 24 up
+key 6 down
+wait 300
+key 6 up
+tap PLAY
+wait 9300
+shot dm_page.png
+tap PLAY
+wait 60
+press EDIT
+wait 400
+turn K2 -5 200
+wait 60
+shot dm_box.png
+turn K2 9 200
+release EDIT
+tap EDIT
+wait 100
+turn SELECT 1
+wait 2500
+shot sq_loop.png
+tap SAVE
+tap SAVE
+wait 3000
+backup out:jam.tadpoles
+tap SEQ
+turn K1 -4
+turn K4 6
+wait 2500
+shot sq_mix.png
+tap SEQ
+tap SEQ
+tap SAVE
+wait 200
+shot slots.png
+# LONG: a tune over them, and the main screen meanwhile
+tap HOME
+wait 300
+tap HOME
+wait 300
+tap SEQ
+turn SELECT 1
+wait 200
+turn SELECT 1
+wait 200
+turn SELECT 1
+wait 200
+turn SELECT 1
+expect tt 3
+tap REC
+wait 4600
+expect te 1
+key 7 down
+wait 300
+key 7 up
+wait 200
+key 10 down
+wait 300
+key 10 up
+wait 200
+key 12 down
+wait 700
+key 12 up
+wait 300
+key 15 down
+wait 200
+key 15 up
+wait 50
+key 14 down
+wait 200
+key 14 up
+wait 50
+key 12 down
+wait 200
+key 12 up
+wait 300
+key 7 down
+wait 900
+key 7 up
+wait 200
+key 5 down
+wait 300
+key 5 up
+wait 200
+key 7 down
+wait 300
+key 7 up
+wait 200
+shot long_rec.png
+tap HOME
+wait 2500
+key 12 down
+wait 300
+shot long_home.png
+key 12 up
+wait 200
+tap REC
+tap SEQ
+wait 2000
+shot long.png

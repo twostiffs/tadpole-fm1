@@ -1,0 +1,90 @@
+# the effects by kind as K1 turns, both ways round; the themes
+usb unplug
+master 4096
+wait 2500
+expect z 1
+tap FX
+turn SELECT 1
+turn SELECT 1
+turn K1 1
+expect f3 1
+wait 60
+shot fx01.png
+turn K1 1
+expect f3 2
+wait 60
+shot fx02.png
+turn K1 1
+expect f3 4
+wait 60
+shot fx04.png
+turn K1 1
+expect f3 12
+wait 60
+shot fx12.png
+turn K1 1
+expect f3 7
+wait 60
+shot fx07.png
+turn K1 1
+expect f3 3
+wait 60
+shot fx03.png
+turn K1 1
+expect f3 9
+wait 60
+shot fx09.png
+turn K1 1
+expect f3 8
+wait 60
+shot fx08.png
+turn K1 1
+expect f3 6
+wait 60
+shot fx06.png
+turn K1 1
+expect f3 13
+wait 60
+shot fx13.png
+turn K1 1
+expect f3 11
+wait 60
+shot fx11.png
+turn K1 1
+expect f3 5
+wait 60
+shot fx05.png
+turn K1 1
+expect f3 10
+wait 60
+shot fx10.png
+turn K1 -13
+expect f3 0
+turn K1 13
+expect f3 10
+turn K1 -1
+expect f3 5
+# FUZZ: FILTER and GAIN
+turn K1 -1
+turn K1 -1
+expect f3 13
+expect x1 50
+expect x2 30
+expect x3 60
+tap HOME
+wait 2500
+shot fuzz.png
+tap GLO
+turn SELECT 1
+expect theme 0
+turn K1 1
+expect theme 3
+turn K1 1
+expect theme 2
+turn K1 1
+expect theme 0
+turn K1 -1
+expect theme 2
+tap GLO
+wait 2500
+shot fuzz_ink.png

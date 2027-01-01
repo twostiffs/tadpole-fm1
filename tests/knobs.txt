@@ -1,0 +1,203 @@
+usb unplug
+master 4096
+wait 6000
+# K3 and K4 on the main screen: FX held, its box, chooses what they turn. Preset 25: CHORUS, DELAY, REVERB, a filter that is not open
+expect z 1
+turn PRESET 7
+expect preset 25
+expect K3 0
+expect K4 0
+spin K3 2
+wait 95
+expect k3 64
+spin K3 -2
+wait 95
+expect k3 62
+expect differs 0
+wait 2000
+press FX
+wait 400
+expect wb 1
+shot k0_box.png
+# the filter, then the first effect's three, and so on; past the last the filter again
+turn K3 1
+expect K3 5
+turn K3 -1
+expect K3 0
+turn K3 9
+expect K3 13
+turn K3 -1
+expect K3 12
+wait 60
+shot k1_box.png
+turn K4 1
+wait 60
+turn K4 1
+wait 60
+turn K4 1
+wait 60
+turn K4 1
+wait 60
+turn K4 1
+expect K4 9
+expect K3 12
+wait 1000
+shot k2_box.png
+release FX
+# chosen: nothing is switched, and it is part of the preset
+expect wn 43
+expect page 0
+expect differs 1
+# they turn that, and the filter stays
+spin SELECT 4
+wait 95
+spin K3 4
+wait 95
+wait 60
+shot k3_size.png
+expect k3 62
+tap FX
+turn SELECT 1
+turn SELECT 1
+expect x2 59
+turn SELECT -1
+expect dv 5
+tap HOME
+turn K4 -1
+wait 60
+shot k4_time.png
+expect k4 35
+tap FX
+expect dv 4
+tap HOME
+# FREE
+tap FX
+tap EDIT
+tap HOME
+turn K4 1
+wait 60
+shot k5_free.png
+# saved, and there after the power has gone
+tap SAVE
+tap SAVE
+expect differs 0
+expect preset 25
+wait 4000
+reboot
+wait 2500
+expect preset 25
+expect K3 12
+expect K4 9
+expect differs 0
+# another preset has its own
+turn PRESET -7
+expect preset 18
+expect K3 0
+expect K4 0
+turn PRESET 7
+expect K3 12
+# the effect goes: the filter again. A look at one there is no room for is not that
+tap FX
+turn SELECT 1
+turn SELECT 1
+turn K1 1
+expect K3 0
+expect K4 9
+tap HOME
+spin K3 -2
+wait 95
+expect k3 60
+spin SELECT -20
+wait 400
+# both of one effect
+press FX
+wait 400
+turn K3 4
+turn K3 1
+wait 60
+turn K3 1
+wait 60
+turn K3 1
+wait 60
+turn K3 1
+wait 60
+turn K4 1
+release FX
+spin K3 4
+wait 95
+wait 60
+shot k6_both.png
+# the effects off and on, from the main screen; on the slicer's page the slicer
+press FX
+wait 1200
+shot k7_off.png
+release FX
+expect wn 42
+press FX
+wait 1200
+shot k8_on.png
+release FX
+expect wn 43
+tap FX
+tap FX
+expect page 5
+press FX
+wait 1200
+shot k9_slicer.png
+release FX
+expect page 5
+expect wn 47
+tap FX
+expect page 0
+# no effects: there is only the filter
+turn PRESET -8
+expect preset 17
+press FX
+wait 400
+turn K3 1
+turn K4 -1
+expect K3 0
+expect K4 0
+shot ka_none.png
+release FX
+# a loop records the filter, and not what an effect's setting does; it keeps its effects as they were
+turn PRESET 1
+expect preset 18
+press FX
+wait 400
+turn K3 1
+wait 60
+expect K3 5
+turn K3 1
+wait 60
+expect K3 6
+release FX
+tap SEQ
+turn SELECT 1
+tap REC
+wait 2100
+expect te 1
+key 5 down
+wait 300
+key 5 up
+tap HOME
+spin K3 4
+wait 95
+wait 60
+spin K4 4
+wait 95
+wait 60
+spin K3 4
+wait 95
+wait 3000
+expect te 0
+expect tm 8
+tap FX
+expect x2 53
+tap HOME
+spin K3 4
+wait 95
+wait 100
+expect Rs 0
+tap FX
+expect x2 57

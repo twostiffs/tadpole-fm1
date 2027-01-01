@@ -1,0 +1,110 @@
+tadpole: plat_usb_card_play / plat_usb_card_out, and the simulator's sound card. Applies after 0001. Tadpole's own lines: MPL-2.0 or GPL-3.0-only, Copyright (C) 2026 twostiffs.
+
+--- a/include/plat.h	2026-12-25 23:30:28.173746104 +0100
++++ b/include/plat.h	2026-12-25 23:30:28.198346115 +0100
+@@ -149,6 +149,10 @@
+ enum { USBH_MSG_NONE, USBH_MSG_ON, USBH_MSG_OFF, USBH_MSG_MIDI, USBH_MSG_NOMIDI, USBH_MSG_LOW, USBH_MSG_LOST,
+        USBH_MSG_AUDIO };   /* (murmur: felucca-bsp patched) an audio interface's input streams into the computer's
+                             * audio path: an app with APP_USB_ROUTE reads it with plat_usb_audio_in */
++/* (tadpole) the sound card on the port as a way out: plat_usb_card_play, from app_render, sends the block to the card's
++ * own headphone jack (lr 0: stops) and says 1 when it went; plat_usb_card_out: 1 while there is a card that can */
++int plat_usb_card_play(const int32_t *lr, uint32_t n);
++int plat_usb_card_out(void);
+ void plat_usb_host(int on);
+ int plat_usb_host_state(void);
+ int plat_usb_host_msg(void);
+--- a/device/plat_fm1.c	2026-12-25 23:30:28.170981799 +0100
++++ b/device/plat_fm1.c	2026-12-25 23:30:28.196236592 +0100
+@@ -338,6 +338,14 @@
+ #else
+ #define FM1B_USB_ROUTE 0
+ #endif
++/* (tadpole) the sound card's headphone jack */
++#if FELUCCA_USB_HOST && UH_AUDIO
++int plat_usb_card_play(const int32_t *lr, uint32_t n) { return uh_card_play(lr, n); }
++int plat_usb_card_out(void) { return (int)uh_card_out(); }
++#else
++int plat_usb_card_play(const int32_t *lr, uint32_t n) { (void)lr; (void)n; return 0; }
++int plat_usb_card_out(void) { return 0; }
++#endif
+ int plat_usb_audio_rec(void)
+ {
+ #if FELUCCA_UAC
+--- a/host/plat_host.c	2026-12-25 23:30:28.173463273 +0100
++++ b/host/plat_host.c	2026-12-25 23:30:28.198175928 +0100
+@@ -389,6 +389,7 @@
+ #define TO_USBH_SIM (1u << 5)                  /* (the out log's tag: sent to the host's device, not to a computer) */
+ static struct {
+     uint8_t want, on, plugged, midi_in, midi_out, conn, msg, lost, said;
++    uint8_t audio;                              /* (tadpole) a sound card: 1 in and out, 2 in only */
+     uint8_t raw;                                /* plat_usb_host_raw: the device's packets to plat_usb_host_rx, unfiltered */
+     uint32_t t_plug, in, out, clocks, sysex;
+     uint32_t raw_q[64], raw_w, raw_r;
+@@ -408,7 +409,10 @@
+     }
+     if (uhs.on && uhs.plugged && !uhs.conn && !uhs.said && now_ms - uhs.t_plug >= USBH_CONNECT_MS) {
+         uhs.said = 1;
+-        if (uhs.midi_in || uhs.midi_out) {
++        if (uhs.audio) {
++            uhs.conn = 1;
++            uhs.msg = USBH_MSG_AUDIO;
++        } else if (uhs.midi_in || uhs.midi_out) {
+             uhs.conn = 1;
+             uhs.msg = USBH_MSG_MIDI;
+             usb_links++;
+@@ -495,6 +499,9 @@
+         uhs.plugged = 1;
+         uhs.midi_in = (uint8_t)(strcmp(c, "out") && strcmp(c, "nomidi"));
+         uhs.midi_out = (uint8_t)(strcmp(c, "in") && strcmp(c, "nomidi"));
++        uhs.audio = (uint8_t)(!strcmp(c, "card") ? 1 : !strcmp(c, "mic") ? 2 : 0);
++        if (uhs.audio)
++            uhs.midi_in = uhs.midi_out = 0;
+         uhs.t_plug = now_ms;
+         uhs.said = 0;
+         return 0;
+@@ -1517,7 +1524,7 @@
+ /* the computer's next n frames at unity (24-bit), silence past its end; 1 while there are some */
+ static int usb_play_take(int32_t *lr, uint32_t n)
+ {
+-    uint32_t i, got = FM1B_UAC_OUT && usb_play_buf && usb_play_at < usb_play_n && !usbh_port();
++    uint32_t i, got = FM1B_UAC_OUT && usb_play_buf && usb_play_at < usb_play_n && (!usbh_port() || (uhs.audio && uhs.conn));
+     for (i = 0; i < n; i++) {
+         int ok = got && usb_play_at < usb_play_n;
+         lr[2u * i] = ok ? usb_play_buf[2u * usb_play_at] : 0;
+@@ -1530,10 +1537,27 @@
+ void plat_usb_audio_stats(plat_usb_audio_stats_t *s)
+ {
+     memset(s, 0, sizeof *s);
++    if (uhs.audio && uhs.conn)
++        s->out_packets = now_ms;
+     s->out_frames = usb_play_frames;                /* (the simulator keeps no packets: one clock, no ring) */
+     s->out_alt = (uint8_t)(usb_play_buf != 0);
+     s->in_alt = (uint8_t)(usb_rec_f != 0);
+ }
++/* (tadpole) what the sound card plays: raw 32-bit stereo into the file FM1_CARD names; expect card_frames */
++static uint32_t card_frames;
++int plat_usb_card_out(void) { return usbh_port() && uhs.conn && uhs.audio == 1; }
++int plat_usb_card_play(const int32_t *lr, uint32_t n)
++{
++    static FILE *f;
++    if (!lr || !plat_usb_card_out())
++        return 0;
++    if (!f && getenv("FM1_CARD"))
++        f = fopen(getenv("FM1_CARD"), "wb");
++    if (f)
++        fwrite(lr, 8, n, f);
++    card_frames += n;
++    return 1;
++}
+ uint32_t plat_usb_audio_mem_bytes(void) { return 0u; }   /* (the simulator: no rings, one clock) */
+ void plat_usb_audio_mem(void *p) { (void)p; }
+ static uint32_t usb_play_q12 = 4096u;            /* plat_usb_play_gain: no USB audio on the host; kept for a test */
+@@ -2851,6 +2875,8 @@
+         got = (int)clock_out_count;
+     else if (!strcmp(what, "usb_play_gain"))        /* plat_usb_play_gain's level, 0..4096 */
+         got = (int)usb_play_q12;
++    else if (!strcmp(what, "card_on"))            /* (tadpole) the card played since the last look */
++        { static uint32_t was; got = card_frames != was; was = card_frames; }
+     else if (!strcmp(what, "usb_audio_full"))       /* plat_usb_audio_full: 1 full, 0 at MASTER */
+         got = uac_full;
+     else if (!strcmp(what, "midi_out"))

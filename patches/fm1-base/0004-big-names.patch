@@ -1,0 +1,14 @@
+tadpole: the font of the big names, on the main screen and the settings' pages, larger and bold; and one of digits only, for LOAD. Applies after 0003. Tadpole's own lines: MPL-2.0 or GPL-3.0-only, Copyright (C) 2026 twostiffs.
+
+--- a/tools/gen_font.py
++++ b/tools/gen_font.py
+@@ -37,7 +37,8 @@
+                ("XS", "BarlowSemiCondensed-SemiBold.ttf", 12, 1, False, 32, 126),
+                ("S", "BarlowSemiCondensed-Medium.ttf", 15, 1, False, 32, 126),
+                ("B", "BarlowSemiCondensed-Bold.ttf", 15, 1, False, 32, 126),
+-               ("M", "BarlowSemiCondensed-SemiBold.ttf", 23, 1, False, 32, 95),
++               ("M", "BarlowSemiCondensed-Bold.ttf", 28, 1, False, 32, 95),
++               ("N", "BarlowSemiCondensed-Bold.ttf", 22, 1, False, 48, 57),
+                ("L", "BarlowSemiCondensed-Bold.ttf", 31, 1, False, 32, 95)],    # capitals and digits, as the others
+                                                                                   # (the splash, the panel: 14 KB less)
+     "inter": [("T", "Inter[opsz,wght].ttf@wght=600", 9, 1, False, 32, 95),

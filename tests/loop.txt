@@ -1,0 +1,283 @@
+usb unplug
+master 4096
+wait 6000
+expect T6 1
+# the simple sequencer. PLAY: a beat, and nothing is in the loops yet
+expect z 1
+expect sound 0
+expect td 1
+tap SEQ
+expect page 9
+expect tt 0
+wait 400
+shot l_drums.png
+expect tf -1
+tap PLAY
+expect to 1
+wait 900
+expect tf 7
+shot l_drums_on.png
+# K1: another beat brings its tempo; one way round there are none
+turn K1 -1
+wait 40
+expect td 0
+wait 60
+shot l_nodrums.png
+turn K1 1
+wait 40
+turn K1 1
+wait 40
+expect bpm 116
+# until it is set by hand
+turn K3 4
+turn K1 1
+wait 40
+expect td 3
+tap PLAY
+expect to 0
+wait 300
+press PLAY
+turn K1 -100
+turn K1 -100
+turn K1 -100
+turn K1 -100
+expect bpm 40
+tap REC
+wait 419
+tap REC
+wait 419
+tap REC
+wait 419
+tap REC
+release PLAY
+expect bpm 120
+expect to 0
+expect te 0
+# REC on the main screen while they stand: a bar is counted in, then they begin
+tap HOME
+expect page 0
+tap REC
+expect te 0
+expect to 0
+expect tt 1
+expect ts -1
+expect tc 4
+wait 600
+expect tc 3
+shot l_count.png
+wait 1000
+expect tc 1
+expect te 0
+wait 460
+expect te 1
+expect to 1
+expect tc 0
+# what is played goes into the first loop, to the nearest sixteenth (125 ms), as long as it was held
+wait 420
+shot l_home_rec.png
+key 7 down
+wait 240
+key 7 up
+wait 260
+key 12 down
+key 16 down
+wait 60
+key 12 up
+wait 190
+key 16 up
+wait 200
+expect ra3 0
+expect ra4 60
+expect ra5 1
+expect ra6 0
+expect ra8 65
+expect ra9 0
+expect rb8 69
+expect rb9 1
+expect rb10 0
+expect ts 0
+# the filter is turned: it goes in where it was, and the round begins as it was
+expect tm 0
+expect k3 100
+wait 1000
+spin K3 -20
+wait 800
+wait 130
+spin K3 -20
+wait 800
+wait 250
+expect tm 4
+expect rf0 100
+expect k3 60
+tap SEQ
+expect page 9
+expect te 1
+wait 100
+shot l_rec.png
+# a note that is held as the round ends: it ends there, and so does REC
+wait 2700
+key 0 down
+wait 1700
+key 0 up
+wait 100
+expect te 0
+expect to 1
+expect ra0 0
+expect rb0 0
+expect ra63 1
+wait 100
+shot l_loop.png
+# what is played now is not recorded
+key 3 down
+wait 100
+key 3 up
+wait 8000
+expect ra4 60
+expect rb4 0
+expect rc4 0
+# REC again, somewhere in the middle: it waits till the loop begins, and adds a round
+tap REC
+expect te 0
+wait 5000
+expect te 0
+wait 3000
+expect te 1
+tap REC
+expect te 0
+expect ra4 60
+expect ra8 65
+# another instrument: REC takes the second loop
+tap HOME
+turn ALGO 1
+expect sound 7
+tap REC
+expect te 0
+expect tt 2
+expect ts -1
+wait 7900
+expect te 1
+key 4 down
+wait 500
+key 4 up
+wait 300
+expect ts 7
+expect tm 0
+# another one while it records: that is not this loop's
+turn ALGO 1
+wait 100
+expect te 0
+# two loops, two sounds: no room for a third
+tap REC
+expect tc 0
+expect tt 2
+tap SEQ
+expect page 9
+wait 1900
+shot l_two.png
+turn SELECT -1
+expect tt 1
+expect ts 0
+# speed, length, dry
+expect tp 3
+turn K3 -1
+wait 40
+expect tp 2
+turn K3 -1
+wait 40
+turn K3 -1
+wait 40
+expect tp 0
+turn K3 -1
+wait 40
+expect tp 0
+turn K3 1
+wait 40
+expect tp 1
+expect tn 64
+turn K1 -1
+wait 40
+expect tn 32
+turn K1 -1
+wait 40
+turn K1 -1
+wait 40
+expect tn 16
+turn K1 1
+wait 40
+expect tn 32
+expect ra4 60
+tap EDIT
+expect ty 1
+wait 1900
+shot l_slow.png
+tap EDIT
+expect ty 0
+# at a quarter of the speed a step is half a second at 120
+tap PLAY
+wait 300
+tap PLAY
+wait 2300
+expect tl 4
+expect tf 18
+expect tk 1
+# PLAY stops them all
+tap PLAY
+expect to 0
+wait 100
+expect tl -1
+wait 3000
+expect out 0
+# REC held: this one is empty, the other is not
+press REC
+wait 400
+tap EDIT
+release REC
+expect ts -1
+expect tm 0
+expect te 0
+turn SELECT 1
+expect ts 7
+# LOOP 2 is the one chosen, and it has another sound: REC stays there, and takes nothing away
+tap REC
+expect tc 0
+expect te 0
+expect tt 2
+expect ts 7
+wait 1900
+# LOOP 1 has room again. REC once more, or PLAY: no
+turn SELECT -1
+expect tt 1
+tap REC
+expect tc 4
+expect tt 1
+tap REC
+expect tc 0
+expect to 0
+tap REC
+tap PLAY
+expect tc 0
+expect te 0
+expect to 1
+# an empty loop at a quarter of the speed waits for the beat's own round, no longer; a key a hair too early is its first step
+expect tp 1
+turn K1 1
+wait 40
+expect tn 64
+wait 9000
+tap REC
+expect tc 14
+wait 6880
+key 5 down
+wait 900
+key 5 up
+wait 300
+expect te 1
+expect ra0 58
+expect ra1 1
+expect ra2 0
+expect ts 1
+wait 30500
+expect te 1
+wait 1500
+expect te 0
+expect ra0 58

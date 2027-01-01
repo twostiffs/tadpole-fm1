@@ -1,0 +1,89 @@
+# REC stays with the loop you chose, on every page, until you choose another; and takes nothing away unless you hold it and say so
+usb unplug
+master 4096
+wait 6000
+expect z 1
+# nothing chosen yet: the first empty one
+tap REC
+wait 2100
+expect te 1
+expect tt 1
+key 3 down
+wait 200
+key 3 up
+wait 2000
+expect te 0
+expect ts 0
+# LOOP 2, chosen with REC held: there, and there again, from any page
+press REC
+wait 400
+turn SELECT 1
+release REC
+expect tt 2
+tap REC
+wait 4200
+expect te 1
+key 5 down
+wait 200
+key 5 up
+tap REC
+expect te 0
+expect ts 0
+tap FX
+tap HOME
+tap REC
+wait 40
+expect tt 2
+wait 3000
+expect te 1
+tap REC
+expect te 0
+# another sound: it does not go elsewhere, and what is there stays
+turn ALGO 1
+wait 60
+tap REC
+wait 60
+shot taken.png
+expect te 0
+expect tc 0
+expect tr 0
+expect tt 2
+expect ts 0
+wait 1900
+# the same one again, with REC held: now it may
+press REC
+wait 400
+shot box.png
+release REC
+expect tx 2
+tap REC
+expect tr 1
+wait 4300
+expect te 1
+key 7 down
+wait 200
+key 7 up
+wait 2000
+expect te 0
+expect ts 7
+# LOOP 1 from the SEQ page, and on the main screen after that
+tap SEQ
+turn SELECT -1
+expect tt 1
+turn SELECT -1
+expect tt 0
+turn SELECT 1
+expect tt 1
+expect ts 0
+tap REC
+wait 60
+expect te 0
+expect tc 0
+wait 1900
+tap HOME
+tap REC
+wait 60
+expect te 0
+expect tt 1
+tap PLAY
+expect to 0

@@ -1,0 +1,147 @@
+usb unplug
+master 4096
+wait 2500
+# the arp's page: every chord and every pattern, in the order they turn; a pattern above the 8th and the last chord, kept over a power-off
+expect z 1
+tap ARP
+turn K1 1
+expect gc 0
+expect gp 1
+turn K1 1
+expect gc 1
+wait 40
+shot chord1.png
+turn K1 1
+expect gc 2
+wait 40
+shot chord2.png
+turn K1 1
+expect gc 3
+wait 40
+shot chord3.png
+turn K1 1
+expect gc 4
+wait 40
+shot chord4.png
+turn K1 1
+expect gc 12
+wait 40
+shot chord12.png
+turn K1 1
+expect gc 13
+wait 40
+shot chord13.png
+turn K1 1
+expect gc 5
+wait 40
+shot chord5.png
+turn K1 1
+expect gc 7
+wait 40
+shot chord7.png
+turn K1 1
+expect gc 8
+wait 40
+shot chord8.png
+turn K1 1
+expect gc 9
+wait 40
+shot chord9.png
+turn K1 1
+expect gc 10
+wait 40
+shot chord10.png
+turn K1 1
+expect gc 11
+wait 40
+shot chord11.png
+turn K1 1
+expect gc 6
+wait 40
+shot chord6.png
+turn K1 -13
+expect gc 0
+wait 40
+shot chord0.png
+turn K1 1
+expect gc 1
+wait 40
+shot chord1.png
+turn K1 1
+expect gc 2
+wait 40
+shot chord2.png
+turn K1 1
+expect gc 3
+wait 40
+shot chord3.png
+turn K4 1
+turn K4 1
+expect go 3
+turn K2 1
+expect gp 2
+expect gc 3
+wait 40
+shot way2.png
+turn K2 1
+expect gp 3
+expect gc 3
+wait 40
+shot way3.png
+turn K2 1
+expect gp 6
+expect gc 3
+wait 40
+shot way6.png
+turn K2 1
+expect gp 4
+expect gc 3
+wait 40
+shot way4.png
+turn K2 1
+expect gp 7
+expect gc 3
+wait 40
+shot way7.png
+turn K2 1
+expect gp 8
+expect gc 3
+wait 40
+shot way8.png
+turn K2 1
+expect gp 5
+expect gc 3
+wait 40
+shot way5.png
+turn K2 -7
+expect gp 1
+expect gc 3
+wait 40
+shot way1.png
+turn K1 1
+turn K1 1
+expect gc 12
+turn K1 1
+expect gc 13
+turn K2 3
+turn K2 3
+expect gp 8
+expect gc 13
+midi TRS 90 40 60
+wait 1500
+expect gn 13
+shot roll.png
+midi TRS 80 40 00
+press SAVE
+wait 900
+release SAVE
+tap SAVE
+expect preset 34
+wait 6000
+reboot
+wait 2200
+wait 1500
+expect preset 34
+expect gp 8
+expect gc 13
+expect differs 0

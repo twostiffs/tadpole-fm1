@@ -1,0 +1,43 @@
+usb unplug
+master 4096
+wait 6000
+# changes are kept by themselves. In a quiet moment: 3 s after the last one
+expect store_writes 0
+spin K1 4
+wait 95
+wait 2500
+expect store_writes 0
+wait 1500
+expect store_writes >0
+reboot
+wait 6000
+expect differs 1
+# the drums play on: 20 s after the first change
+tap PLAY
+wait 3000
+expect to 1
+spin K3 -4
+wait 160
+wait 10000
+spin K3 -4
+wait 160
+wait 8500
+expect store_writes <3
+wait 3500
+expect store_writes >2
+# and nothing more, as long as nothing is changed
+wait 45000
+expect store_writes <4
+# with keys that never rest it waits for twice as long
+spin K3 -4
+wait 160
+key 5 down
+wait 30000
+expect store_writes <4
+wait 12000
+expect store_writes >3
+key 5 up
+reboot
+wait 6000
+expect to 0
+expect differs 1

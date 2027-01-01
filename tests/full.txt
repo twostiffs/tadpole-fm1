@@ -1,0 +1,73 @@
+# presets: full
+usb unplug
+master 4096
+wait 2500
+# 62 of mine and room for two built-in ones. One of those plays: SAVE has no room for a new one, and asks which of mine
+expect npre 64
+expect preset 2
+expect nm 2
+tap SAVE
+expect ym 3
+wait 100
+shot f0_no_room.png
+tap SAVE
+expect page 2
+expect ym 3
+turn SELECT -1
+expect ym 0
+expect target 64
+tap HOME
+tap SAVE
+turn PRESET 1
+expect ym 0
+expect target 3
+turn PRESET 61 100
+expect target 64
+turn PRESET -61 100
+expect target 3
+turn SELECT 1
+expect ym 2
+expect target 3
+turn SELECT -1
+expect ym 0
+tap HOME
+expect npre 64
+# mine deleted, one of the others of mine plays with a change: the third built-in one is back, in its place, and mine plays on
+turn PRESET 9
+expect preset 11
+spin K2 4
+wait 95
+turn PRESET 1
+spin K2 4
+wait 95
+expect preset 12
+tap SAVE
+turn SELECT 1
+expect ym 2
+turn PRESET 1
+turn PRESET 1
+expect target 14
+tap SAVE
+expect npre 64
+expect preset 13
+expect differs 1
+turn PRESET -1
+expect preset 12
+expect differs 1
+turn PRESET -9
+expect preset 3
+expect nm 3
+expect differs 0
+# there is still no room for more: a new one is not offered
+turn PRESET 1
+expect nm 0
+tap SAVE
+expect ym 0
+turn SELECT 1
+expect ym 2
+tap HOME
+wait 4000
+reboot
+wait 2200
+expect npre 64
+expect preset 4

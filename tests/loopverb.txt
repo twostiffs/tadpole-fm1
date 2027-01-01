@@ -1,0 +1,105 @@
+usb unplug
+master 4096
+wait 6000
+expect T6 1
+# the drums' reverb: K4 on their row. It has a ninth of the effects' memory, while it is on
+expect z 1
+tap SEQ
+expect tt 0
+expect tw 0
+expect Rl 0
+spin K4 24
+wait 480
+wait 60
+expect tw 24
+expect Rl 1
+shot l_verb.png
+tap PLAY
+wait 3000
+# no drums: none is needed
+turn K1 -1
+wait 60
+expect td 0
+expect Rl 0
+turn K1 1
+wait 60
+expect td 1
+expect Rl 1
+spin K4 -32
+wait 640
+wait 60
+expect tw 0
+expect Rl 0
+tap PLAY
+# three large ones fill it all. While they stand it is yours; the reverb is theirs as they play, and one of yours pauses
+tap FX
+turn K1 1
+wait 60
+turn SELECT 1
+turn K1 4
+wait 60
+expect f1 12
+expect f2 12
+turn SELECT 1
+turn K1 1
+wait 60
+turn K1 1
+wait 60
+turn K1 1
+wait 60
+turn K1 1
+wait 60
+expect f3 12
+expect Ru 9
+tap SEQ
+spin K4 8
+wait 160
+wait 60
+expect tw 8
+expect Rl 0
+expect Ro 0
+tap PLAY
+wait 40
+shot l_verb_paused.png
+expect Rl 1
+expect Ro 4
+expect f3 12
+wait 500
+tap PLAY
+wait 60
+expect Rl 0
+expect Ro 0
+# while they play there is no room for more
+spin K4 -8
+wait 220
+expect tw 0
+tap PLAY
+wait 100
+expect Ro 0
+spin K4 8
+wait 160
+wait 60
+expect tw 0
+expect Rl 0
+shot l_verb_noroom.png
+tap PLAY
+# one of them gone: room
+tap FX
+turn K1 -1
+wait 60
+expect f3 4
+tap SEQ
+spin K4 8
+wait 160
+wait 60
+expect tw 8
+expect Rl 1
+# the load, as it stands on the main screen and on this page
+expect R7 1
+wait 1300
+shot load_seq.png
+tap REC
+wait 100
+tap HOME
+wait 3000
+shot load_home.png

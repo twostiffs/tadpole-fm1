@@ -1,0 +1,144 @@
+# presets: 0120
+usb unplug
+master 4096
+wait 6000
+# a wave by the instrument's name: an LFO moves one of its settings or the filter. v0: which LFOs do, a bit each. The 16 presets:
+expect preset 18
+expect v0 0
+turn PRESET 1
+expect v0 0
+turn PRESET 1
+expect v0 0
+turn PRESET 1
+expect v0 1
+wait 2500
+shot p04_chip.png
+turn PRESET 1
+expect v0 3
+wait 2500
+shot p05_saw.png
+turn PRESET 1
+expect v0 0
+turn PRESET 1
+expect v0 1
+turn PRESET 1
+expect v0 0
+turn PRESET 1
+expect v0 0
+turn PRESET 1
+expect v0 3
+turn PRESET 1
+expect v0 0
+turn PRESET 1
+expect v0 3
+turn PRESET 1
+# 13: the filter only
+expect v0 1
+wait 2500
+shot p13_cutoff.png
+turn PRESET 1
+expect v0 3
+turn PRESET 1
+expect v0 0
+turn PRESET 1
+expect v0 1
+# back to 13: LFO off, on; AMOUNT 0; another target
+turn PRESET -3
+expect preset 30
+expect v0 1
+press LFO
+wait 1100
+release LFO
+wait 100
+expect v0 0
+wait 2500
+shot p13_lfo_off.png
+press LFO
+wait 1100
+release LFO
+wait 100
+expect v0 1
+tap LFO
+spin K2 -396
+wait 7920
+wait 100
+expect v0 0
+spin K2 40
+wait 800
+wait 100
+expect v0 1
+# to RESONANCE, then an effect's setting: that is not the instrument's
+turn K1 1
+wait 100
+expect l1 4
+expect v0 1
+turn K1 1
+wait 100
+expect v0 0
+expect v1 1
+turn K1 -2
+wait 100
+expect l1 3
+expect v0 1
+tap LFO
+# every name has room for it, and while a knob is turned
+wait 2500
+shot n00.png
+turn ALGO 1
+wait 2500
+expect v0 1
+shot n01.png
+turn ALGO 1
+wait 2500
+shot n02.png
+turn ALGO 1
+wait 2500
+shot n03.png
+turn ALGO 1
+wait 2500
+shot n04.png
+turn ALGO 1
+wait 2500
+shot n05.png
+turn ALGO 1
+wait 2500
+shot n06.png
+turn ALGO 1
+wait 2500
+shot n07.png
+turn ALGO 1
+wait 2500
+shot n08.png
+turn ALGO 1
+wait 2500
+shot n09.png
+turn ALGO 1
+wait 2500
+shot n10.png
+turn ALGO 1
+wait 2500
+expect v0 1
+shot n11.png
+spin K1 4
+wait 95
+wait 200
+shot k1_voice.png
+spin K3 2
+wait 95
+wait 200
+shot k2_filter.png
+# HOME INFO at NO: no wave; and METER
+wait 2500
+tap GLO
+turn SELECT 2
+turn K1 -1
+tap GLO
+wait 2500
+shot x1_no_info.png
+tap GLO
+turn K1 1
+turn SELECT -1
+turn K1 1
+tap GLO
+wait 2500
+shot x2_meter.png

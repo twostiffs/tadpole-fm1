@@ -1,0 +1,39 @@
+usb unplug
+master 4096
+wait 6000
+expect T6 1
+# TIMING: to the nearest step, or free. At 120 a step is 125 ms
+expect z 1
+tap SEQ
+turn K1 -1
+wait 40
+expect td 0
+expect bpm 120
+turn SELECT 1
+expect tg 0
+turn K4 1
+expect tg 1
+wait 1900
+shot f_page.png
+tap REC
+wait 2010
+expect te 1
+# half a step late, and so long as it was
+wait 500
+key 4 down
+wait 180
+key 4 up
+wait 500
+key 7 down
+wait 40
+key 7 up
+wait 400
+shot f_rec.png
+expect ts 0
+turn K4 -1
+expect tg 0
+key 9 down
+wait 200
+key 9 up
+wait 300
+tap PLAY

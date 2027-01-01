@@ -1,0 +1,44 @@
+# what is saved is said large, in the middle, and is gone again
+wait 6000
+tap SEQ
+wait 100
+tap SAVE
+wait 100
+tap SAVE
+wait 200
+shot saved_in.png
+wait 1500
+shot saved_in_gone.png
+tap HOME
+wait 100
+spin K1 20
+wait 400
+wait 100
+tap SAVE
+wait 300
+tap SAVE
+wait 200
+shot saved.png
+wait 1500
+shot saved_gone.png
+# what is refused, and the rest of it
+tap SEQ
+wait 60
+press REC
+wait 400
+turn SELECT 1
+tap EDIT
+wait 150
+shot empty.png
+release REC
+wait 100
+tap REC
+wait 200
+tap REC
+wait 150
+shot rec_off.png
+# a loop is 16 steps to begin with
+wait 100
+turn SELECT 1 200
+wait 60
+expect tn 16
