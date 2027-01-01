@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
 """The web emulator, "Try Tadpole", in one file: python3 tools/emulator/build.py OUT.html [EDITOR], after tools/build.sh --web.
-EDITOR: where its link to the editor goes (on the web they stand beside each other). It starts with the loop that a new FM-1 has (app/first_loop.h)."""
+EDITOR: where its link to the editor goes (on the web they stand beside each other). It starts as the FM-1 does, with empty loops; slot 1 has one to load."""
 import base64, html, re, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[2]

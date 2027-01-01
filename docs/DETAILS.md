@@ -160,7 +160,7 @@ fm1-base's (`plat_battery`).
 **LFO marks.** While an LFO moves a setting of an effect (it is on, and its AMOUNT is not 0), the effect's picture on the main screen has a small wave. While one moves a setting of the instrument, or CUTOFF or RESONANCE, the wave stands after the instrument's name (not for the slicer's AMOUNT and EDGE). On the FX page a wave
 with the LFO's number, or both, stands on the effect and above the setting.
 
-**The first loop.** SMACK M SAX UP (`app/first_loop.tadloop`, made into `app/first_loop.h` by `tools/first_loop.py`) is what slot 1 has as long as nothing is saved there (`jam_look`, `jam_get`): it can be loaded and saved over, not deleted, and is no record on the flash, so a backup does not have it. Its tempo is 165.
+**The first loop.** SMACK M SAX UP (`app/first_loop.tadloop`, made into `app/first_loop.h` by `tools/first_loop.py`) is what slot 1 has as long as nothing is saved there (`jam_look`, `jam_get`): it can be loaded and saved over, not deleted, and is no record on the flash, so a backup does not have it. Its tempo is 165. Nothing plays it by itself: the loops are empty at power-on, in the web emulator too.
 
 **Power-on.** The first half second of sound is silence, and then it fades in, so that Tadpole itself adds no click. One at the very moment of switching on is the FM-1's own: it comes before any of this runs.
 
