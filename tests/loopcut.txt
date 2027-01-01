@@ -1,0 +1,35 @@
+usb unplug
+master 4096
+wait 6000
+expect T6 1
+# an emptied loop is silent at once: its note, and its echoes, though they are in the same effects as yours
+expect z 1
+tap SEQ
+turn K1 -1
+wait 40
+expect td 0
+tap HOME
+turn PRESET 1
+wait 60
+turn PRESET 1
+wait 60
+expect preset 20
+tap REC
+wait 2300
+expect te 1
+key 5 down
+wait 4000
+key 5 up
+wait 4400
+expect te 0
+expect Rs 1
+wait 1200
+press REC
+wait 400
+wav cut.wav
+wait 400
+tap EDIT
+wait 1000
+wavstop
+release REC
+expect ts -1

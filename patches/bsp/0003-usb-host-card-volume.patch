@@ -1,0 +1,183 @@
+tadpole: a sound card's playback is taken off mute and turned up when it is found, two packets turn about, and how it goes can be read. Applies after 0002. Tadpole's own lines: MPL-2.0 or GPL-3.0-only, Copyright (C) 2026 twostiffs.
+
+--- a/chip/usb_host_desc.h
++++ b/chip/usb_host_desc.h
+@@ -150,6 +150,53 @@
+     return 0;
+ }
+ 
++/* (tadpole) the volumes and mutes on that way out: every feature unit of the AudioControl interface that the computer's
++ * sound (an input terminal of type 0x0101, USB streaming) comes to, through whatever is before it. A microphone's own are
++ * left as they are. mute / vol: a bit for each channel that can be set (0 the master, 1 left, 2 right). How many */
++#define UH_UNITS 4u
++typedef struct { uint8_t unit, mute, vol; } uh_unit_t;
++static uint32_t uh_parse_units(const uint8_t *d, uint32_t len, uint8_t *iface, uh_unit_t *u)
++{
++    uint32_t usb[8] = {0}, i, pass, k, n = 0, ac;       /* usb: the ids the computer's sound comes to, a bit each */
++#define UH_HAS(id) (usb[(uint8_t)(id) >> 5] >> ((id) & 31u) & 1u)
++    for (pass = 0; pass < 8u; pass++)                   /* (a unit may stand before what feeds it: a few times over) */
++        for (i = 0, ac = 0; i + 2u <= len && d[i] >= 2u && i + d[i] <= len; i += d[i]) {
++            const uint8_t *q = d + i;
++            const uint32_t l = q[0];
++            uint32_t from = 0, src = 0;
++            if (q[1] == 4u && l >= 9u) {
++                ac = q[5] == 1u && q[6] == 1u;
++                if (ac) *iface = q[2];
++            }
++            if (!ac || q[1] != 0x24u || l < 5u)
++                continue;
++            if (q[2] == 2u && l >= 6u && q[4] == 1u && q[5] == 1u) usb[q[3] >> 5] |= 1u << (q[3] & 31u);
++            else if (q[2] == 4u || q[2] == 5u) { src = 5; from = q[4]; }                       /* mixer, selector */
++            else if (q[2] == 6u) { src = 4; from = 1; }                                       /* feature unit */
++            else if ((q[2] == 7u || q[2] == 8u) && l >= 7u) { src = 7; from = q[6]; }          /* processing, extension */
++            for (k = 0; k < from && src + k < l; k++)
++                if (UH_HAS(q[src + k])) usb[q[3] >> 5] |= 1u << (q[3] & 31u);
++        }
++    for (i = 0, ac = 0; i + 2u <= len && d[i] >= 2u && i + d[i] <= len; i += d[i]) {
++        const uint8_t *q = d + i;
++        const uint32_t l = q[0];
++        if (q[1] == 4u && l >= 9u) ac = q[5] == 1u && q[6] == 1u;
++        if (!ac || q[1] != 0x24u || l < 7u || q[2] != 6u || !q[5] || !UH_HAS(q[3]) || n >= UH_UNITS)
++            continue;
++        u[n] = (uh_unit_t){q[3], 0, 0};
++        for (k = 0; k < 3u && 6u + k * q[5] < l - 1u; k++) {
++            u[n].mute |= (uint8_t)((q[6u + k * q[5]] & 1u) << k);
++            u[n].vol |= (uint8_t)((q[6u + k * q[5]] >> 1 & 1u) << k);
++        }
++        if (u[n].mute | u[n].vol) n++;
++    }
++    return n;
++#undef UH_HAS
++}
++/* the loudness asked for, in 1/256 dB: as it is sent (0 dB) or the most the card has below that; one that counts up from
++ * 0 means its quietest by 0, so its most */
++static int32_t uh_loud(int32_t lo, int32_t hi) { return hi < lo ? 0 : hi < 0 || lo >= 0 ? hi : 0; }
++
+ static int uh_parse_uac(const uint8_t *d, uint32_t len, uh_aud_t *a)
+ {
+     uint32_t i = 0;
+--- a/chip/usb_host.c
++++ b/chip/usb_host.c
+@@ -192,8 +192,8 @@
+ /* (tadpole) the way out: the app's sound to the sound card's headphone jack. The render writes frames at the card's
+  * rate into a ring (uh_card_play), kept near UC_TGT full; TIMER5 sends a packet each USB frame (uh_audio_tx). */
+ #define UC_N 1024u                                      /* frames; a power of two */
+-#define UC_TGT (HALF_FRAMES * 2u)                       /* full, just after a render: a render's worth and some slack */
+-static uint32_t uc_ring[UC_N], uc_pkt[48];
++#define UC_TGT (HALF_FRAMES * 2u + 128u)                /* full, just after a render: a render's worth, and one that comes late */
++static uint32_t uc_ring[UC_N], uc_pkts[2][48];          /* (two packets, turn about: the one on the wire is not written over) */
+ static volatile uint32_t uc_w, uc_r;
+ static uh_play_t uc;                                    /* the card's playback endpoint; found 0: it has none */
+ static volatile uint8_t uc_on;                          /* the app sends its sound there */
+@@ -201,6 +201,7 @@
+ static float uc_pos;
+ static int32_t uc_last[2];
+ static volatile uint32_t uc_sent, uc_dry;
++static uint8_t uc_said;                                 /* 1 it has a mute, 2 one was refused; 4 a volume, 8 one was refused */
+ /* (murmur) a control transfer with a short OUT data stage (SET_CUR: an audio interface's sample rate): SETUP, the
+  * data, the status (a zero-length IN). 0 done, < 0 a stall / error / timeout. After JIANT FM V10.53's uh_ctl_out */
+ static int uh_ctl_out(uint8_t addr, uint8_t rt, uint8_t rq, uint16_t val, uint16_t idx, const uint8_t *data,
+@@ -235,6 +236,43 @@
+     return r < 0 ? r : 0;
+ }
+ 
++/* (tadpole) a card may start muted, or turned down, until its host says otherwise: a computer does, so we do. What it
++ * refuses is left as it is; one that stops answering is not asked again (it may play all the same) */
++static void uh_open_out(uint8_t addr, uint8_t mps, uint32_t total)
++{
++    uh_unit_t u[UH_UNITS];
++    uint8_t iface = 0, b[2];
++    uint32_t n = uh_parse_units(uh_cfg, total, &iface, u), i, ch;
++    for (i = 0; i < n; i++) {
++        const uint16_t idx = (uint16_t)(u[i].unit << 8 | iface);
++        for (ch = 0; ch < 3u; ch++) {
++            int e;
++            if (u[i].mute >> ch & 1u) {
++                b[0] = 0;
++                e = uh_ctl_out(addr, 0x21, 1, (uint16_t)(0x0100u | ch), idx, b, 1);    /* SET_CUR MUTE_CONTROL: no */
++                uc_said |= e < 0 ? 3u : 1u;
++                if (e < 0 && e != -2) return;
++            }
++            if (u[i].vol >> ch & 1u) {
++                int32_t lo = 0, hi = 0, v;
++                e = uh_ctl(addr, 0xA1, 0x82, (uint16_t)(0x0200u | ch), idx, 2, b, mps);     /* GET_MIN VOLUME_CONTROL */
++                if (e == 2) lo = (int16_t)(b[0] | b[1] << 8);
++                if (e >= 0 || e == -2) {
++                    e = uh_ctl(addr, 0xA1, 0x83, (uint16_t)(0x0200u | ch), idx, 2, b, mps); /* GET_MAX */
++                    if (e == 2) hi = (int16_t)(b[0] | b[1] << 8);
++                }
++                if (e >= 0 || e == -2) {
++                    v = uh_loud(lo, hi);
++                    b[0] = (uint8_t)v; b[1] = (uint8_t)(v >> 8);
++                    e = uh_ctl_out(addr, 0x21, 1, (uint16_t)(0x0200u | ch), idx, b, 2);
++                }
++                uc_said |= e < 0 ? 12u : 4u;
++                if (e < 0 && e != -2) return;
++            }
++        }
++    }
++}
++
+ /* (murmur) the device at addr, its configuration read: an audio interface with a capture stream? Then its
+  * configuration and capture alternate setting are selected, its rate set (44.1 kHz, else 48), and m describes the
+  * isochronous IN endpoint. 1 = an audio input, 0 = not one */
+@@ -252,6 +290,7 @@
+         uh_ctl_out(addr, 0x22, 1, 0x0100, (uint16_t)(0x80u | a.ep), a.r48 ? F48 : F441, 3);
+     *m = (uh_midi_t){0};
+     m->found = 1;
++    uc_said = 0;
+     m->in_ep = a.ep;
+     m->in_type = 1;                                     /* isochronous */
+     m->in_mps = a.mps;
+@@ -262,6 +301,8 @@
+             uc.found = 0;
+         else if (uc.setf)
+             uh_ctl_out(addr, 0x22, 1, 0x0100, uc.ep, uc.r48 ? F48 : F441, 3);
++        if (uc.found)
++            uh_open_out(addr, mps, total);
+     }
+     return 1;
+ }
+@@ -457,7 +498,8 @@
+     if (uh.aud && uc.found) {                           /* (tadpole) EP1's transmit half: isochronous, every frame */
+         uc_w = uc_r = 0;
+         uc_go = uc_tenth = 0;
+-        fm1_usb_ep_txbuf(1, uc_pkt);
++        uc_sent = uc_dry = 0;
++        fm1_usb_ep_txbuf(1, uc_pkts[0]);
+         sie_wr(S_TXMAXP, 0xFF);
+         sie_wr(S_TXCSR1, 0x48);
+         sie_wr(S_TXCSR2, 0x20);
+@@ -743,8 +785,8 @@
+  * millisecond of sound. INDEX is 1 */
+ static void uh_audio_tx(void)
+ {
+-    uint32_t n, i, r = uc_r, have;
+-    if (!uc.found || !uc_on || (sie_rd(S_TXCSR1) & 0x03u))
++    uint32_t n, i, r = uc_r, have, *pkt = uc_pkts[uc_sent & 1u];
++    if (!uc.found || !uc_on || (sie_rd(S_TXCSR1) & 0x01u))   /* (TxPktRdy: the last is still to go) */
+         return;
+     n = 48u;
+     if (!uc.r48) {                                      /* 44.1 a millisecond */
+@@ -759,17 +801,19 @@
+         uc_dry++;
+     }
+     for (i = 0; i < n; i++)
+-        uc_pkt[i] = uc_go ? uc_ring[(r + i) & (UC_N - 1u)] : 0u;
++        pkt[i] = uc_go ? uc_ring[(r + i) & (UC_N - 1u)] : 0u;
+     if (uc_go) {
+         RING_PUBLISH();
+         uc_r = r + n;
+     }
+     uc_sent++;
+-    fm1_usb_ep_send(1, uc_pkt, n * 4u);
++    fm1_usb_ep_send(1, pkt, n * 4u);
+     sie_wr(S_TXCSR1, 0x01u);
+ }
+ /* the audio render: n frames (stereo, 24-bit) to the card; lr 0: no more. 1: they went there */
+ static uint32_t uh_card_out(void) { return uh.run && uh.aud && uc.found; }
++/* how it goes: packets sent and times run dry since the card came; what it said to mute off and volume up (uc_said) */
++static uint32_t uh_card_info(uint32_t *sent, uint32_t *dry) { *sent = uc_sent; *dry = uc_dry; return uc_said; }
+ static int uh_card_play(const int32_t *lr, uint32_t n)
+ {
+     uint32_t w = uc_w, fill = w - uc_r, i;

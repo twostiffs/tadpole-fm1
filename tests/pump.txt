@@ -1,0 +1,47 @@
+# PUMP's four knobs, EDIT held in the mixer: how much, ATTACK, RELEASE, whom; a slot has them, and a slot without them 0, 50 and ALL (slot_test.py)
+usb unplug
+master 4096
+wait 4000
+tap SEQ
+turn K1 1
+tap SEQ
+wait 200
+expect Mo 1
+expect Ma 0
+expect Mr 50
+expect Mh 0
+press EDIT
+wait 100
+turn K1 10
+turn K2 10
+turn K3 -10
+turn K4 1
+wait 100
+expect Mh 1
+shot pump.png
+turn K4 5
+expect Mh 3
+release EDIT
+wait 500
+tap SAVE
+tap SAVE
+wait 2000
+press EDIT
+wait 100
+spin K1 -60
+spin K2 -60
+spin K3 60
+spin K3 30
+turn K4 -5
+wait 100
+expect Mu 0
+expect Ma 0
+expect Mr 100
+expect Mh 0
+release EDIT
+wait 500
+tap SAVE
+turn SELECT 1
+turn K1 1
+tap SAVE
+wait 4000

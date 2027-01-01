@@ -1,0 +1,184 @@
+# presets: 0120
+usb unplug
+master 4096
+wait 6000
+expect z 1
+expect npre 33
+# what is in use shows; held for a second: off and on, all kept
+expect wu 1
+leds
+press FX
+wait 1100
+expect wn 43
+release FX
+expect wn 42
+wait 60
+shot u0_fx_off.png
+expect page 0
+expect wu 0
+wait 1300
+press FX
+wait 1100
+release FX
+expect wu 1
+expect x1 40
+tap ARP
+expect gp 0
+# (EDIT has nothing to do here now)
+tap EDIT
+expect gp 0
+press ARP
+wait 1100
+release ARP
+expect page 7
+expect gp 1
+expect wu 17
+wait 1300
+shot u1_arp.png
+tap ARP
+expect page 0
+tap ENV
+spin K1 20
+wait 400
+expect wu 25
+wait 60
+shot u2_env.png
+press ENV
+wait 1100
+release ENV
+expect page 6
+expect wu 17
+expect e1 20
+tap ENV
+press ARP
+wait 1100
+release ARP
+expect gp 0
+# the slicer's order: pattern, amount, speed, edge; SELECT the steps
+tap FX
+tap FX
+turn K1 1
+expect qs 21845
+turn K1 1
+expect qs 17476
+spin K2 -8
+wait 160
+expect qa 92
+turn SELECT -1
+expect ql 15
+wait 60
+shot u3_seq.png
+tap FX
+expect page 0
+expect wu 5
+# presets: changes wait for you to come back; HOME held undoes them
+expect differs 1
+turn PRESET 1
+expect preset 19
+expect qa 0
+spin K1 4
+wait 95
+expect k1 89
+turn PRESET 1
+expect preset 20
+turn PRESET -1
+expect k1 89
+wait 60
+shot u4_back.png
+turn PRESET -1
+expect preset 18
+expect qa 92
+expect ql 15
+press HOME
+wait 1500
+release HOME
+expect differs 0
+expect qa 0
+turn PRESET 1
+expect k1 89
+tap SAVE
+tap SAVE
+expect differs 0
+turn PRESET -1
+turn PRESET 1
+expect k1 89
+expect differs 0
+turn PRESET -1
+# SELECT: how much of the effects. It is of no preset: nothing to save
+spin SELECT -20
+wait 400
+expect wm 80
+wait 60
+shot u5_mix.png
+expect differs 0
+# values as they are turned
+spin K1 4
+wait 95
+wait 60
+shot u6_value.png
+# PLAY with EDIT: nothing; both are in the settings
+press PLAY
+wait 400
+tap EDIT
+wait 50
+expect sy 1
+expect jo 0
+shot u7_rec.png
+release PLAY
+tap FX
+turn SELECT 1
+wait 100
+shot u8_hint.png
+tap LFO
+wait 100
+shot u9_hint.png
+tap HOME
+wait 9000
+shot v0_quiet.png
+tap GLO
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+wait 1500
+shot v1_load.png
+turn K1 1
+expect out 1
+turn K1 1
+expect out 2
+turn K1 1
+expect out 0
+tap HOME
+turn PRESET 15
+expect preset 33
+expect sound 5
+# the waves are back; CHIP counts its bits
+turn ALGO -1
+turn ALGO -1
+turn ALGO -1
+expect sound 10
+spin K1 20
+wait 400
+wait 800
+shot w0_sine.png
+turn ALGO 1
+expect sound 11
+wait 800
+shot w1_square.png
+turn ALGO 1
+expect sound 6
+wait 800
+shot w2_saw.png
+turn ALGO 1
+expect sound 5
+spin K1 -12
+wait 240
+wait 60
+shot w3_bits.png
+spin K2 -8
+wait 160
+midi TRS 90 3E 60
+wait 500
+shot w4_rate.png
+midi TRS 80 3E 00

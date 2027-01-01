@@ -1,0 +1,233 @@
+# the lights, by one rule (L b<button>: 0 dark, 1 glows, 2 half lit, 3 lit, PLAY 4 red; buttons FX0 SEL1 ENV2 LFO3 EDIT4 GLO5 HOME6 SAVE7 ARP8 SEQ9 PLAY10 REC11 OCT-12 OCT+13; t<key>)
+usb unplug
+master 4096
+wait 6000
+expect z 1
+turn PRESET -1
+expect preset 17
+wait 200
+# nothing is on: HOME is the page, all the others can be pressed
+expect Lb0 1
+expect Lb1 1
+expect Lb2 1
+expect Lb3 1
+expect Lb4 1
+expect Lb5 1
+expect Lb6 3
+expect Lb7 1
+expect Lb8 1
+expect Lb9 1
+expect Lb10 1
+expect Lb11 1
+expect Lb12 1
+expect Lb13 1
+leds
+# the octave moved that way
+tap OCT+
+wait 60
+expect Lb13 2
+# one octave: half lit; two: lit
+tap OCT+
+wait 60
+expect Lb13 3
+expect Lb12 1
+tap OCT-
+wait 60
+expect Lb13 2
+tap OCT-
+tap OCT-
+wait 60
+expect Lb12 2
+expect Lb13 1
+tap OCT-
+wait 60
+expect Lb12 3
+tap OCT+
+tap OCT+
+# the slicer, at OFF: its page is lit, the steps glow and nothing runs; on, they are lit, and FX is half lit elsewhere
+tap FX
+wait 60
+expect Lb0 3
+expect Lb6 1
+tap FX
+wait 60
+expect page 5
+expect Lb0 3
+expect Lt0 1
+expect Lt1 1
+expect Lt4 1
+turn K1 1
+wait 60
+expect Lt4 3
+tap HOME
+wait 60
+expect Lb0 2
+tap FX
+tap FX
+turn K1 -1
+wait 60
+expect Lt0 1
+tap HOME
+wait 60
+expect Lb0 1
+# the arpeggio: OFF is not in use
+tap ARP
+wait 60
+expect Lb8 3
+expect Lb4 0
+turn K1 1
+tap HOME
+wait 60
+expect Lb8 2
+tap ARP
+turn K1 -20 60
+tap HOME
+wait 60
+expect Lb8 1
+# the envelopes: either of them
+tap ENV
+wait 60
+expect Lb2 3
+expect Lb4 0
+tap ENV
+wait 60
+expect Lb2 3
+expect Lb4 0
+spin K4 20
+wait 300
+tap HOME
+wait 60
+expect Lb2 2
+# an arpeggio changed means the preset is not saved as it is
+expect Lb7 3
+# the SAVE page: only SAVE, that blinks, and HOME; the page buttons do nothing
+tap SAVE
+wait 20
+expect page 2
+expect Lb6 2
+expect Lb0 0
+expect Lb1 0
+expect Lb2 0
+expect Lb3 0
+expect Lb4 0
+expect Lb5 0
+expect Lb8 0
+expect Lb9 0
+expect Lb10 0
+expect Lb11 0
+expect Lb12 0
+expect Lb13 0
+shot a_save.png
+tap FX
+expect page 2
+tap LFO
+expect page 2
+tap ENV
+expect page 2
+tap ARP
+expect page 2
+tap SEQ
+expect page 2
+tap GLO
+expect page 2
+tap HOME
+expect page 0
+# RESET
+tap GLO
+turn SELECT 9 60
+turn K1 1
+wait 40
+expect page 8
+expect Lb6 2
+expect Lb5 0
+expect Lb10 0
+tap SEQ
+expect page 8
+tap HOME
+tap HOME
+# a held button's box: it, and what does something with it
+press PLAY
+wait 500
+expect Lb11 2
+expect Lb0 0
+expect Lb6 0
+release PLAY
+press REC
+wait 500
+expect Lb11 3
+expect Lb4 0
+expect Lb10 0
+release REC
+press OCT+
+wait 500
+expect Lb13 3
+expect Lb12 0
+release OCT+
+# the loops: SAVE is theirs here, though the preset has changes
+tap SEQ
+wait 60
+expect Lb9 3
+expect Lb7 1
+turn SELECT 1
+wait 40
+expect Lb4 0
+# REC waits: it blinks, PLAY is red
+tap REC
+wait 30
+expect tc 4
+expect Lb10 4
+wait 2100
+expect te 1
+wait 20
+expect Lb11 3
+key 5 down
+wait 400
+key 5 up
+wait 4000
+expect te 0
+wait 60
+expect Lb7 3
+expect Lb4 3
+expect Lb9 3
+press REC
+wait 500
+expect Lb4 2
+turn SELECT 1
+wait 40
+expect Lb4 0
+turn SELECT -1
+release REC
+tap HOME
+wait 60
+expect Lb9 2
+tap SEQ
+tap SAVE
+tap SAVE
+wait 1500
+expect Lb7 1
+# the mixer: EDIT is PUMP's
+tap SEQ
+wait 60
+expect Mo 1
+expect Lb4 1
+press EDIT
+spin K1 20
+wait 300
+release EDIT
+wait 60
+expect Mu 20
+expect Lb4 3
+expect Lb7 3
+tap SEQ
+tap PLAY
+# the drum machine: the other drums' keys glow
+tap SEQ
+turn SELECT -5 60
+tap EDIT
+wait 60
+expect page 11
+expect Lt3 1
+expect Lt1 3
+leds
+# dark at BUTTON LIGHT OFF: only what is lit
+tap HOME

@@ -1,0 +1,808 @@
+# presets: 0120
+usb unplug
+master 4096
+wait 1500
+expect z 1
+shot 00_boot.png
+wait 4000
+shot 01_nocard.png
+usbh plug Toy_Card card
+wait 3500
+expect usbh 2
+expect preset 18
+expect npre 33
+expect k3 100
+usb_play tune.wav
+wait 500
+expect heard 60
+shot 10_home.png
+turn ALGO 1
+expect sound 7
+wait 700
+shot 11_trombone.png
+turn ALGO 1
+expect sound 1
+wait 700
+shot 12_violin.png
+turn ALGO 1
+expect sound 2
+wait 700
+shot 13_flute.png
+turn ALGO 1
+expect sound 3
+wait 700
+shot 14_song.png
+turn ALGO 1
+expect sound 8
+wait 700
+shot 15_theremin.png
+turn ALGO 1
+expect sound 12
+wait 700
+shot 15a_piano.png
+turn ALGO 1
+expect sound 13
+wait 700
+shot 15b_toy_piano.png
+turn ALGO 1
+expect sound 4
+wait 700
+shot 16_sine.png
+wait 1300
+shot 16b_sine.png
+turn ALGO 1
+expect sound 9
+turn ALGO 1
+expect sound 14
+wait 700
+shot 16a_growler.png
+turn ALGO 1
+expect sound 15
+wait 700
+shot 16c_acid.png
+turn ALGO 1
+expect sound 10
+turn ALGO 1
+expect sound 11
+wait 700
+shot 17_square.png
+wait 1300
+shot 17b_square.png
+turn ALGO 1
+expect sound 6
+wait 700
+shot 18_saw.png
+wait 1300
+shot 18b_saw.png
+turn ALGO 1
+expect sound 5
+turn ALGO -15
+expect sound 0
+expect differs 0
+wait 1500
+spin K1 20
+wait 400
+expect k1 70
+spin K3 -40
+wait 1600
+expect k3 60
+spin K4 40
+wait 800
+expect k4 40
+wait 300
+shot 22_filter.png
+expect differs 1
+press HOME
+wait 1400
+release HOME
+expect k1 50
+expect k3 100
+expect k4 0
+expect differs 0
+tap FX
+expect page 1
+expect f1 4
+wait 200
+shot 30_fx.png
+spin K2 20
+wait 400
+expect x1 60
+spin K4 20
+wait 400
+expect x3 70
+turn SELECT 1
+turn K1 1
+expect f2 1
+expect no 1
+expect bpm 120
+expect dv 5
+expect ms 500
+wait 300
+shot 31_delay.png
+turn K3 -1
+expect dv 4
+expect ms 375
+wait 200
+shot 32_dotted.png
+turn K3 -5
+expect dv 0
+expect ms 125
+turn K3 2
+expect ms 250
+press PLAY
+tap REC
+wait 100
+shot 33_tap1.png
+wait 423
+tap REC
+wait 523
+tap REC
+wait 523
+tap REC
+wait 200
+expect ms 300
+expect bpm 100
+shot 34_tapped.png
+release PLAY
+tap EDIT
+expect no 0
+expect ms 300
+wait 200
+shot 36_free.png
+wait 1800
+turn K3 1
+expect ms 303
+wait 200
+shot 37_free_time.png
+press PLAY
+tap REC
+wait 400
+tap REC
+wait 100
+expect ms 303
+shot 38_tap_free.png
+release PLAY
+tap GLO
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+turn SELECT 1
+turn SELECT 1
+expect sy 1
+turn K1 1
+expect sy 2
+turn K1 1
+expect sy 0
+wait 2000
+shot 38b_settings.png
+tap FX
+tap EDIT
+expect no 1
+expect dv 3
+expect ms 320
+tap EDIT
+expect no 0
+expect ms 319
+tap EDIT
+expect dv 3
+turn SELECT 1
+turn K1 1
+wait 60
+turn K1 1
+expect f3 2
+turn K1 6
+expect f3 8
+wait 300
+turn K3 1
+wait 200
+shot 39_tremolo.png
+turn K1 5
+expect f3 10
+wait 200
+key 9 down
+wait 200
+key 9 up
+wait 200
+shot 37_resonator.png
+tap SAVE
+expect page 2
+tap HOME
+press SAVE
+wait 900
+release SAVE
+expect target 34
+tap SAVE
+expect npre 34
+expect preset 34
+expect differs 0
+turn PRESET -9
+expect preset 25
+expect k3 62
+expect f3 4
+wait 800
+shot 40_preset8.png
+tap GLO
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+turn SELECT 1
+turn SELECT 1
+wait 100
+expect sy 0
+turn K1 -1
+expect sy 2
+shot 50_sync_none.png
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+expect mbpm 100
+shot 51_sync_100.png
+tap GLO
+wait 1900
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+shot 52_home_sync.png
+tap FX
+turn SELECT -3
+turn SELECT 1
+expect f2 1
+expect dv 5
+expect ms 600
+turn K3 -1
+expect dv 4
+expect ms 450
+wait 200
+shot 53_dotted.png
+turn K3 -1
+turn K3 -1
+expect dv 2
+expect ms 300
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+midi TRS F8 00 00
+wait 18
+expect mbpm 125
+expect ms 240
+turn K3 1
+turn K3 1
+turn K3 1
+expect ms 480
+press PLAY
+tap REC
+wait 100
+expect mbpm 125
+shot 54b_tap_midi.png
+release PLAY
+wait 1900
+turn K3 1
+wait 200
+shot 54_quarter.png
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+midi TRS F8 00 00
+wait 38
+expect dv 4
+expect ms 720
+turn PRESET 1
+turn PRESET -1
+tap FX
+tap GLO
+turn K1 1
+wait 100
+turn SELECT -5
+turn K1 1
+expect out 1
+expect card_on 1
+turn SELECT 1
+turn K1 1
+expect theme 3
+wait 200
+shot 41_settings_meter.png
+tap GLO
+wait 800
+shot 42_meter_saw.png
+turn ALGO 1
+wait 2300
+shot 43_meter_sax.png
+spin K4 20
+wait 400
+wait 200
+shot 44_meter_filter.png
+turn ALGO -2
+wait 2300
+shot 45_meter_square.png
+tap FX
+turn SELECT 1
+wait 300
+spin K3 4
+wait 95
+wait 200
+shot 46_meter_bpm.png
+tap FX
+turn PRESET 1
+turn PRESET -1
+usb_play off
+wait 9000
+usb unplug
+reboot
+wait 2200
+wait 2000
+expect preset 25
+expect out 1
+expect theme 3
+expect k3 62
+turn PRESET 9
+expect preset 34
+expect f3 10
+expect f2 1

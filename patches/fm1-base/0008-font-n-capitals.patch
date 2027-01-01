@@ -1,0 +1,13 @@
+tadpole: the font 22 pixels high with capitals too, for the last line of Tadpole's settings page. Applies after 0007. Tadpole's own lines: MPL-2.0 or GPL-3.0-only, Copyright (C) 2026 twostiffs.
+
+--- a/tools/gen_font.py
++++ b/tools/gen_font.py
+@@ -38,7 +38,7 @@
+                ("S", "BarlowSemiCondensed-Medium.ttf", 15, 1, False, 32, 126),
+                ("B", "BarlowSemiCondensed-Bold.ttf", 15, 1, False, 32, 126),
+                ("M", "BarlowSemiCondensed-Bold.ttf", 28, 1, False, 32, 95),
+-               ("N", "BarlowSemiCondensed-Bold.ttf", 22, 1, False, 48, 57),
++               ("N", "BarlowSemiCondensed-Bold.ttf", 22, 1, False, 32, 95),
+                ("L", "BarlowSemiCondensed-Bold.ttf", 31, 1, False, 32, 95)],    # capitals and digits, as the others
+                                                                                   # (the splash, the panel: 14 KB less)
+     "inter": [("T", "Inter[opsz,wght].ttf@wght=600", 9, 1, False, 32, 95),

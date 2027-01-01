@@ -1,0 +1,65 @@
+usb unplug
+master 4096
+wait 6000
+# a key that is down as the recording begins is a note from its first step on
+expect z 1
+tap SEQ
+turn SELECT 1
+turn SELECT -1
+turn K1 -1
+wait 60
+expect bpm 120
+turn SELECT 1
+expect tn 16
+# held through it all: one note, as long as the loop
+key 5 down
+wait 200
+tap REC
+wait 4800
+expect te 0
+key 5 up
+wait 100
+expect Rn 1
+expect ra0 58
+expect ra1 1
+expect ra15 1
+# while it plays, a chord, let go after a second
+press REC
+wait 400
+tap EDIT
+release REC
+expect ts -1
+key 0 down
+key 4 down
+key 7 down
+tap REC
+wait 60
+expect te 0
+wait 4600
+expect te 0
+expect Rn 3
+expect ra0 53
+expect ra15 1
+key 0 up
+key 4 up
+key 7 up
+# let go a hair after it began: it was meant for before
+press REC
+wait 400
+tap EDIT
+release REC
+tap PLAY
+wait 300
+key 5 down
+tap REC
+wait 2040
+key 5 up
+wait 200
+expect te 1
+expect ts -1
+key 9 down
+wait 300
+key 9 up
+wait 2500
+expect ra0 0
+expect Rn 1

@@ -1,0 +1,126 @@
+usb unplug
+master 4096
+wait 6000
+expect T6 1
+# REC held: a box, to choose the loop in. Only held: nothing
+expect z 1
+turn PRESET 1
+wait 60
+turn PRESET 1
+wait 60
+expect preset 20
+press REC
+wait 500
+shot h_empty.png
+release REC
+wait 100
+expect tc 0
+expect te 0
+# LOOP 2, though 1 is empty: only chosen, REC again records there
+press REC
+wait 400
+turn SELECT 1
+shot h_two.png
+release REC
+wait 100
+shot h_next.png
+expect tc 0
+expect tx 2
+expect tt 2
+wait 3000
+expect te 0
+expect to 0
+tap REC
+expect tc 4
+expect tx 0
+expect tt 2
+wait 2100
+expect te 1
+key 5 down
+wait 900
+key 5 up
+wait 8000
+expect te 0
+expect ts 2
+expect Rl 3
+expect Rs 2
+# another instrument into the same one: the old one plays on till the recording begins, and goes then. REC once more before that: nothing is lost
+turn ALGO 1
+wait 60
+expect sound 3
+press REC
+wait 400
+turn SELECT 1
+turn SELECT -1
+shot h_over.png
+wav cut.wav
+wait 600
+release REC
+wait 40
+expect ts 2
+expect tc 0
+expect to 1
+tap REC
+expect tr 1
+expect ts 2
+expect tt 2
+wait 500
+expect ts 2
+tap REC
+expect tr 0
+wait 100
+expect ts 2
+press REC
+wait 350
+turn SELECT 1
+turn SELECT -1
+release REC
+tap REC
+wait 1500
+wavstop
+expect te 0
+wait 5400
+wait 1600
+expect te 1
+expect tr 0
+expect ts -1
+expect Rl 0
+key 9 down
+wait 500
+key 9 up
+wait 8500
+expect te 0
+expect ts 3
+# with the same one: it adds
+press REC
+turn SELECT 1
+turn SELECT -1
+release REC
+tap REC
+wait 100
+expect ts 3
+expect tr 0
+tap REC
+wait 100
+expect tc 0
+# EDIT in the box empties it, and only that; also on a page where EDIT does something else
+tap FX
+expect no 1
+press REC
+wait 400
+tap EDIT
+wait 60
+shot h_clear.png
+release REC
+wait 100
+expect no 1
+expect ts -1
+expect tc 0
+expect te 0
+# PLAY held: REC taps the tempo, as before
+press PLAY
+tap REC
+wait 400
+tap REC
+release PLAY
+expect tc 0

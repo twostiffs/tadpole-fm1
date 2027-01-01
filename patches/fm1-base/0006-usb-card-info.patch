@@ -1,0 +1,37 @@
+tadpole: plat_usb_card_info. Applies after 0002. Tadpole's own lines: MPL-2.0 or GPL-3.0-only, Copyright (C) 2026 twostiffs.
+
+--- a/include/plat.h
++++ b/include/plat.h
+@@ -164,6 +164,8 @@
+  * own headphone jack (lr 0: stops) and says 1 when it went; plat_usb_card_out: 1 while there is a card that can */
+ int plat_usb_card_play(const int32_t *lr, uint32_t n);
+ int plat_usb_card_out(void);
++/* packets sent to it and times it ran dry since it came; bits: 1 it has a mute, 2 and refused it off, 4 a volume, 8 and refused it */
++int plat_usb_card_info(uint32_t *sent, uint32_t *dry);
+ void plat_usb_host(int on);
+ int plat_usb_host_state(void);
+ int plat_usb_host_msg(void);
+--- a/device/plat_fm1.c
++++ b/device/plat_fm1.c
+@@ -378,9 +378,11 @@
+ #if FELUCCA_USB_HOST && UH_AUDIO
+ int plat_usb_card_play(const int32_t *lr, uint32_t n) { return uh_card_play(lr, n); }
+ int plat_usb_card_out(void) { return (int)uh_card_out(); }
++int plat_usb_card_info(uint32_t *sent, uint32_t *dry) { return (int)uh_card_info(sent, dry); }
+ #else
+ int plat_usb_card_play(const int32_t *lr, uint32_t n) { (void)lr; (void)n; return 0; }
+ int plat_usb_card_out(void) { return 0; }
++int plat_usb_card_info(uint32_t *sent, uint32_t *dry) { *sent = *dry = 0; return 0; }
+ #endif
+ int plat_usb_audio_rec(void)
+ {
+--- a/host/plat_host.c
++++ b/host/plat_host.c
+@@ -1555,6 +1555,7 @@
+ /* (tadpole) what the sound card plays: raw 32-bit stereo into the file FM1_CARD names; expect card_frames */
+ static uint32_t card_frames;
+ int plat_usb_card_out(void) { return usbh_port() && uhs.conn && uhs.audio == 1; }
++int plat_usb_card_info(uint32_t *sent, uint32_t *dry) { *sent = card_frames / 45u; *dry = 0; return plat_usb_card_out() ? 5 : 0; }
+ int plat_usb_card_play(const int32_t *lr, uint32_t n)
+ {
+     static FILE *f;

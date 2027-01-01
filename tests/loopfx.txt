@@ -1,0 +1,235 @@
+usb unplug
+master 4096
+wait 6000
+expect T6 1
+# each loop keeps the effects, the slicer and the LFOs it was recorded with
+expect z 1
+# preset 19: a pan flute, a tape delay (2 ninths) and a reverb (1)
+turn PRESET 1
+wait 60
+turn PRESET 1
+wait 60
+expect preset 20
+expect f1 2
+expect f2 4
+expect Ru 3
+expect Rl 0
+# into loop 1; while it is recorded it shares yours
+tap REC
+wait 2300
+expect te 1
+key 5 down
+wait 500
+key 5 up
+wait 300
+expect Rs 1
+expect Rl 3
+expect Ru 0
+wait 8000
+expect te 0
+expect Rs 1
+# the same preset turned: you go on to units of your own, the loop stays
+tap FX
+expect page 1
+shot fx_shared.png
+spin K2 8
+wait 160
+wait 60
+expect Rs 0
+expect Rl 3
+expect Ru 3
+shot fx_own.png
+# an effect that is too large is only looked at: 3 are the loop's, 3 yours; a galaxy in the place of the reverb needs 3 .. there is room for that
+turn SELECT 1
+turn K1 1
+wait 60
+expect f2 12
+expect Ro 0
+expect Ru 5
+# in the third place: 1 is left. A reverb fits, a galaxy does not, and what was there stays
+turn SELECT 1
+turn K1 1
+wait 60
+expect f3 0
+expect Rt 1
+shot fx_noroom.png
+turn K1 1
+wait 60
+expect Rt 2
+turn K1 1
+wait 60
+expect Rt 0
+expect f3 4
+expect Ru 6
+shot fx_full.png
+turn K1 1
+wait 60
+expect Rt 12
+expect f3 4
+wait 2600
+expect Rt 0
+# back to nothing there
+turn K1 -1
+wait 60
+expect Rt 2
+turn K1 -1
+wait 60
+expect Rt 1
+turn K1 -1
+wait 60
+expect f3 0
+expect Ru 5
+tap HOME
+# another preset: 24, chorus, delay, reverb: 1 + 2 + 1
+turn PRESET 1
+turn PRESET 1
+turn PRESET 1
+turn PRESET 1
+turn PRESET 1
+wait 60
+expect preset 25
+expect Ru 4
+expect Rl 3
+expect Ro 0
+expect to 1
+# into loop 2, and back to the first one's preset: shared again
+tap REC
+wait 9500
+expect te 1
+key 9 down
+wait 400
+key 9 up
+wait 9000
+expect te 0
+expect Rl 7
+expect Ru 0
+expect Rs 2
+expect tt 2
+turn PRESET -1
+wait 60
+turn PRESET -1
+wait 60
+turn PRESET -1
+wait 60
+turn PRESET -1
+wait 60
+turn PRESET -1
+wait 60
+expect preset 20
+expect Rl 7
+# (as you left it, with a galaxy: that has no room now, the tape has)
+expect f2 12
+expect Ro 2
+expect Ru 2
+shot fx_preset_noroom.png
+tap FX
+shot fx_page_noroom.png
+tap HOME
+# a loop dry: its room is free, and the galaxy is there
+tap SEQ
+expect tt 2
+tap EDIT
+wait 60
+expect ty 1
+expect Rl 3
+expect Ro 0
+expect Ru 5
+# with its effects again: no room for them
+tap EDIT
+wait 60
+expect ty 1
+shot l_noroom.png
+expect Rl 3
+# emptied: free
+press REC
+wait 400
+tap EDIT
+release REC
+wait 100
+expect ts -1
+expect Rl 3
+turn SELECT -1
+press REC
+wait 400
+tap EDIT
+release REC
+wait 100
+expect Rl 0
+expect Ru 5
+tap HOME
+# too much to do: notes are left out, a mark shows it, and they come back
+# (80 %: all of it still sounds)
+expect R8 1
+wait 3000
+expect Rh 0
+expect R9 1
+wait 500
+expect Rh 11
+shot thin.png
+expect R3 1
+wait 9000
+expect Rh 0
+shot thin_no.png
+# preset 2: an overdrive, a tape and a galaxy, 5. Once a loop has them you cannot have your own as well: a turn of theirs is refused, and says so
+expect z 1
+turn PRESET 1
+wait 60
+turn PRESET 1
+wait 60
+turn PRESET -1
+wait 60
+turn PRESET -1
+wait 60
+expect preset 18
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+wait 60
+expect preset 2
+expect Ru 5
+tap PLAY
+tap REC
+wait 2300
+expect te 1
+key 5 down
+wait 700
+key 5 up
+wait 8000
+expect te 0
+expect Rl 5
+expect Rs 1
+tap FX
+expect x1 34
+wait 80
+expect x1 34
+spin K2 4
+wait 95
+wait 60
+expect x1 34
+expect Rs 1
+shot fx_refused.png
+# but another effect in its place, there is room for that
+turn SELECT 1
+turn K1 -1
+wait 60
+expect f2 4
+expect Rs 0
+expect Ru 3
+# and off is always possible
+tap HOME
+turn PRESET -1
+turn PRESET 1
+wait 60

@@ -1,0 +1,197 @@
+usb unplug
+master 4096
+wait 6000
+expect z 1
+# PLAY: a look, the tempo, the swing, the MIDI sync
+press PLAY
+wait 100
+expect wb 0
+wait 400
+expect wb 11
+expect bpm 120
+wait 50
+shot b0_tempo.png
+turn K1 3
+spin K2 20
+wait 400
+expect ws 20
+wait 60
+shot b1_swing.png
+release PLAY
+expect wb 0
+expect jo 0
+expect k1 50
+# (a hold is no PLAY)
+expect to 0
+# SEL: the held note's loudness and octave
+midi TRS 90 40 60
+wait 100
+press SEL
+wait 400
+expect jh 1
+spin K1 -20
+wait 400
+spin K1 -20
+wait 400
+expect wv 60
+turn K2 -1
+expect wo -1
+wait 60
+shot b2_hold.png
+release SEL
+expect jh 1
+midi TRS 80 40 00
+tap SEL
+wait 300
+expect jh 0
+# OCT: a tap, and the tuning
+tap OCT+
+expect wc 1
+press OCT-
+wait 400
+expect wc 1
+spin K1 -7
+wait 560
+expect wt -7
+turn K2 1
+turn K2 1
+expect wp 2
+wait 60
+shot b3_tuning.png
+release OCT-
+expect wc 1
+tap OCT-
+expect wc 0
+wait 2200
+shot b4_home.png
+# a quick look at a page; a tap goes there
+press LFO
+wait 200
+expect page 4
+turn K1 1
+expect l1 1
+release LFO
+expect page 0
+press FX
+wait 700
+expect page 0
+expect wb 1
+release FX
+expect page 0
+tap FX
+expect page 1
+press SEQ
+wait 100
+key 0 down
+wait 50
+key 0 up
+wait 600
+shot b5_peek.png
+release SEQ
+expect page 1
+tap HOME
+expect page 0
+# EDIT over the main screen only; PLAY over a page
+press EDIT
+wait 400
+shot b6_scale.png
+turn K1 1
+expect js 2
+release EDIT
+expect jo 1
+tap FX
+press PLAY
+wait 400
+turn K1 1
+wait 60
+shot b7_rec_fx.png
+release PLAY
+tap HOME
+# HOME: a warning, then undone
+press HOME
+wait 700
+shot b8_undo.png
+expect l1 1
+release HOME
+wait 100
+expect l1 1
+press HOME
+wait 1400
+release HOME
+expect l1 0
+expect ws 20
+# settings
+tap GLO
+turn SELECT 1
+turn SELECT 1
+turn SELECT 1
+expect wl 2
+leds
+turn K1 1
+expect wl 3
+wait 50
+leds
+turn K1 1
+expect wl 4
+wait 50
+leds
+turn K1 -1
+turn K1 -1
+turn K1 -1
+turn K1 -1
+expect wl 0
+turn K1 1
+turn K1 1
+turn K1 1
+wait 60
+shot b9_light.png
+turn SELECT 1
+expect wd 3
+turn K1 -1
+turn K1 -1
+expect wd 1
+wait 60
+shot c0_dark.png
+tap GLO
+expect page 0
+wait 58000
+expect wx 0
+wait 3000
+expect wx 1
+# dark: black, its light as low as is safe, never off
+expect backlight 4
+wait 60
+shot c1_black.png
+# what wakes it does only that
+tap FX
+expect wx 0
+expect backlight 16
+wait 60
+shot c2_awake.png
+expect page 0
+wait 62000
+expect wx 1
+turn K1 5
+expect wx 0
+expect k1 50
+wait 62000
+expect wx 1
+key 9 down
+wait 100
+expect wx 0
+wait 90000
+expect wx 0
+key 9 up
+wait 9000
+reboot
+wait 2200
+wait 1500
+expect wd 1
+expect wl 3
+expect ws 20
+expect wt -7
+expect wp 2
+expect wv 100
+expect wo -1
+turn PRESET 1
+expect wp 2

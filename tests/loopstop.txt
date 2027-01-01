@@ -1,0 +1,91 @@
+usb unplug
+master 4096
+wait 6000
+expect T6 1
+# loops that stand leave their effects' memory to you, and take it back as they play
+expect z 1
+# preset 25: chorus, delay, reverb, 4 ninths. Into loop 1
+turn PRESET 7 100
+expect preset 25
+expect Ru 4
+tap REC
+wait 2100
+expect te 1
+key 5 down
+wait 900
+key 5 up
+wait 8000
+expect te 0
+expect Rl 4
+tap PLAY
+wait 100
+expect to 0
+# there is room for both: nothing changes, and what dies away dies away
+turn PRESET -5 100
+expect preset 20
+expect Ru 3
+expect Rl 4
+# BACKWARDS too, 3 ninths: only without the loop
+tap FX
+turn SELECT 2 100
+turn K1 -1
+turn K1 5 200
+wait 60
+expect f3 7
+expect Ro 0
+expect Ru 6
+expect Rl 0
+shot s_mine.png
+tap HOME
+# PLAY: it has all of its own at once, and yours that has no room pauses. The preset is not changed
+wav stop.wav
+tap PLAY
+wait 30
+shot s_paused.png
+expect Rl 4
+expect Ro 4
+expect f3 7
+expect to 1
+wait 400
+expect tl 3
+# and again and again
+tap PLAY
+wait 30
+expect Rl 0
+expect Ro 0
+expect Ru 6
+tap PLAY
+tap PLAY
+tap PLAY
+tap PLAY
+tap PLAY
+wait 40
+expect to 1
+expect Rl 4
+expect Ro 4
+wait 2000
+# another setting turned meanwhile: still yours, and still paused
+turn SELECT -1
+expect Ro 4
+turn SELECT 1
+tap PLAY
+wait 60
+expect Ro 0
+wavstop
+# REC: theirs from the count-in on, and yours again if you let it be
+tap HOME
+turn PRESET 1
+turn PRESET -1
+wait 60
+expect to 0
+expect Ro 0
+tap REC
+wait 60
+expect tc 4
+expect Rl 4
+expect Ro 4
+tap REC
+wait 60
+expect tc 0
+expect Rl 0
+expect Ro 0

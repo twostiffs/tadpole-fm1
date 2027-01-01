@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 twostiffs
+     Try Tadpole: the FM-1 in the browser, running Tadpole's own code. One file; it asks no server for anything. Made by tools/emulator/build.py.
+     Inside: Tadpole built for the browser with fm1-base's emulator (web/emu, MPL-2.0, Copyright (C) 2026 Charles Vestal), the C library of Emscripten
+     and musl (MIT), and Barlow (SIL OFL 1.1, The Barlow Project Authors). All it is based on is listed and linked at the foot of the page. -->
+<html lang="en"><head><meta charset="utf-8"><title>Try Tadpole</title>
+<meta name="description" content="Tadpole, custom firmware for the M-VAVE FM-1, playing in your browser: turn the knobs, press the buttons and play the keys.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+{{FONTS}}
+:root{color-scheme:light;--ink:#1c1622;--paper:#fffcf4;--hue:#f696b2;--ray:#ffc0d2;--on:var(--ink);--body:#4a4653;--tray:#363240;--dark:#24202a;--sun:#ffc83c;--mint:#62cac4;--coral:#f0645c;--green:#3fc27a;--red:#ce282c}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--hue)}
+body{margin:0;color:var(--ink);font:600 18px/1.4 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+main,footer>div{max-width:1120px;margin:0 auto;padding-inline:20px}
+#stage{background:var(--hue);color:var(--on);position:relative;isolation:isolate;overflow:clip;transition:background-color .25s;padding-block:22px 40px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px;margin-bottom:16px}
+h1{font-size:clamp(36px,5vw,52px);line-height:1;font-weight:700;color:var(--paper);-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;padding-left:5px;text-transform:uppercase}
+header p{max-width:34em;margin-top:8px}
+:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}
+
+/* the FM-1 */
+#box{container-type:inline-size;width:min(100%,max(600px,(100vh - 200px)*1.78));margin:0 auto}
+#fm1{--u:1cqw;position:relative;display:grid;grid-template:"kl scr kr" auto "oct scr btn" auto "keys keys keys" auto/22fr 27fr 40fr;gap:calc(1*var(--u)) calc(2.4*var(--u));padding:calc(2.6*var(--u)) calc(3*var(--u));background:var(--body);border-radius:calc(4.2*var(--u));user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#scr{grid-area:scr;align-self:center;background:var(--dark);border-radius:calc(2.3*var(--u));padding:calc(1.15*var(--u))}
+#screen{display:block;width:100%;aspect-ratio:1;border-radius:calc(.5*var(--u));background:#000}
+.kn{display:grid;gap:calc(1.3*var(--u)) 0}
+#kl{grid-area:kl;grid-template-columns:1fr 1fr}#kr{grid-area:kr;grid-template-columns:repeat(4,1fr);align-content:start}
+.ctl{position:relative;touch-action:none;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+.knob{display:grid;justify-items:center;cursor:ns-resize;color:#fff;font-size:max(11px,calc(1.65*var(--u)));line-height:1.2;text-align:center;border-radius:12px}
+.knob i{width:calc(5.6*var(--u));aspect-ratio:1;border-radius:50%;background:var(--dark);border:calc(.5*var(--u)) solid var(--tray);margin-top:3px;display:block;rotate:var(--a,0deg)}
+.knob i::before{content:"";display:block;width:calc(.4*var(--u));height:24%;margin:8% auto 0;border-radius:9px;background:#fff}
+.knob:hover i,.knob.held i{border-color:var(--sun)}
+.tray{background:var(--tray);border-radius:calc(1.7*var(--u));padding:calc(1.2*var(--u));display:grid;gap:calc(.8*var(--u))}
+#oct{grid-area:oct;grid-template-columns:1fr 1fr;align-self:end}#btn{grid-area:btn;grid-template-columns:repeat(6,1fr);align-self:end}
+.b{display:grid;place-items:center;text-align:center;height:calc(5*var(--u));border-radius:calc(1*var(--u));font-size:max(10px,calc(1.65*var(--u)));line-height:.95;font-weight:700;background:#5d5868;color:#dedae4}
+#oct .b{height:calc(3.9*var(--u))}
+.b.dim{background:#85809a;color:#fff}.b.lit{background:var(--sun);color:var(--ink)}
+.b[data-b=PLAY].lit{background:var(--green)}.b[data-b=REC].lit{background:var(--coral)}
+.b:hover{outline:2px solid #fff9}.b.held{outline:3px solid #fff}
+#keys{grid-area:keys;position:relative;padding:0;gap:calc(1*var(--u));display:block;margin-top:calc(.6*var(--u))}
+.row{position:relative;height:calc(21.5*var(--u));margin-inline:calc(1.2*var(--u))}
+.key{position:absolute;border-radius:99px;display:grid;place-items:end center;padding-bottom:calc(1.2*var(--u));font-size:max(11px,calc(1.5*var(--u)));color:#8d8798}
+.w{width:calc(80%/var(--n));height:50%;top:44%;background:#efecf2}.k{width:calc(80%/var(--n));height:34%;top:6%;background:#aaa5b2;color:#4a4653}
+.w.dim{background:#f7e3b4}.k.dim{background:#9ed8d2}.w.lit{background:var(--sun)}.k.lit{background:var(--mint)}.key.held{background:var(--coral);color:#fff}
+@media(hover:none){.key span{display:none}}
+#tell{min-height:34px;max-width:46em;margin:14px auto 0;text-align:center}
+#tell b{background:var(--ink);color:var(--paper);border-radius:99px;padding:1px 12px;margin-right:6px}
+
+/* the screen's own rays go on over the page */
+#stage::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 6deg at 50% var(--ry,45%),var(--ray) 0 15deg,transparent 15deg 30deg)}
+#stage::after{content:"";position:absolute;inset:auto 0 0;height:230px;z-index:-1;background:radial-gradient(circle,var(--ray) 4.5px,transparent 5px) 0 0/22px 22px,radial-gradient(circle,var(--ray) 4.5px,transparent 5px) 11px 11px/22px 22px;mask:linear-gradient(transparent,#000)}
+#fm1{border:3px solid var(--ink)}
+#tell,header p{background:var(--paper);color:var(--ink);border:3px solid var(--ink);padding:4px 16px;border-radius:22px;width:fit-content}
+
+/* a phone: the screen first, its four knobs under it, the keys in two rows */
+@media(max-width:640px){
+ main{padding-inline:12px}#stage{padding-block:16px 26px}
+ #box{width:100%}
+ #fm1{--u:1.9cqw;grid-template:"scr" auto "kr" auto "kl" auto "btn" auto "oct" auto "keys" auto/minmax(0,1fr);gap:12px;padding:14px;border-radius:26px}
+ #scr{width:min(100%,330px);justify-self:center}
+ #kl{grid-template-columns:repeat(4,1fr)}.knob{font-size:12px}.knob i{width:50px}
+ #btn{grid-template-columns:repeat(6,1fr);gap:6px;padding:8px}
+ .b,#oct .b{height:46px;font-size:13px;border-radius:11px}
+ .row{height:158px;margin-inline:6px}
+ #tell{min-height:58px}
+}
+
+footer{background:var(--ink);color:var(--paper);padding-block:44px 50px}
+footer h2{font-size:clamp(30px,4vw,42px);line-height:1.05}
+footer h3{font-size:21px;margin-bottom:10px;color:var(--sun)}
+footer p{max-width:44em}
+a{color:inherit;text-underline-offset:3px}
+.lead{margin:12px 0 30px}
+.cr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.cr ul{list-style:none;margin:0;padding:0}.cr li{border-top:2px solid #fffcf438;padding:11px 0 13px;line-height:1.3}
+.cr a{font-size:21px;font-weight:700}.cr span{display:block;margin-top:2px;font-size:16px}.cr em{font-style:normal;color:#c9c2d2;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px;margin:28px 0 20px;font-size:19px}
+details{margin-top:18px}summary{cursor:pointer;min-height:44px;padding-top:10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.45 ui-monospace,Menlo,monospace;max-height:320px;overflow:auto;background:#2b2433;padding:14px}
+@media(max-width:820px){.cr{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<div id="stage"><main>
+<header><div><h1>Try Tadpole</h1><p>Custom firmware for the M-VAVE FM-1, playing in your browser.</p></div>
+</header>
+<div id="box"><div id="fm1" role="group" aria-label="The FM-1">
+<div id="kl" class="kn"></div><div id="scr"><canvas id="screen" width="240" height="240" role="img" aria-label="The FM-1's screen"></canvas></div><div id="kr" class="kn"></div>
+<div id="oct" class="tray"></div><div id="btn" class="tray"></div><div id="keys" class="tray"></div>
+</div></div>
+<p id="tell" aria-live="polite"></p>
+</main></div>
+<footer><div>
+<h2>What it is based on</h2>
+<p class="lead">This is Tadpole {{VERSION}} itself, built for the browser, and not a recording. It stands on other people's open source work. Thank you, all of you.</p>
+<div class="cr" id="cr"></div>
+<p class="links"><a href="https://github.com/twostiffs/tadpole-fm1">Tadpole on GitHub</a><a href="{{EDITOR}}">Editor, for your own FM-1</a><a href="https://github.com/twostiffs/tadpole-fm1/blob/main/MANUAL.md">Manual</a><a href="https://github.com/twostiffs/tadpole-fm1/blob/main/LICENSE">Licence: GPL-3.0</a></p>
+<p>Not in the browser: an Otamatone, USB and MIDI. What you save is gone when you close the page.</p>
+<p style="margin-top:10px">Not made or endorsed by M-VAVE, Maywa Denki, CUBE or any of the projects above.</p>
+<details><summary>Licence texts for Emscripten, musl and Barlow</summary><pre>{{LICENCES}}</pre></details>
+</div></footer>
+<script>
+"use strict";
+const WASM="{{WASM}}";
+{
+const $=i=>document.getElementById(i), root=document.documentElement;
+// ---- what the page is based on (Tadpole's NOTICE.md: build.py checks that it is the same list)
+const GH="https://github.com/", CREDITS=[
+["This page runs on",[
+ ["fm1-base",GH+"charlesvestal/fm1-base","Charles Vestal and contributors","The browser emulator that this page is built on, and the platform under Tadpole","MPL-2.0"],
+ ["Emscripten",GH+"emscripten-core/emscripten","The Emscripten authors","Turns the firmware into something a browser can run","MIT"],
+ ["musl","https://musl.libc.org","Rich Felker and others","The C library inside it","MIT"],
+ ["Barlow",GH+"jpt/barlow","The Barlow Project Authors","The letters, here and on the FM-1's screen","OFL 1.1"]]],
+["The firmware is built on",[
+ ["felucca-bsp",GH+"hugelton/felucca-bsp","Leo Kuroshita, Hügelton Instruments, and contributors","The drivers for the FM-1's chip","MPL-2.0"],
+ ["KOI",GH+"ephemeralwaves/koi-fm1","ephemeralwaves","Shapes on the screen, sound helpers and the start-up","GPL-3.0"],
+ ["murmur",GH+"substatica/murmur-fm1","murmur contributors","Sound in from a USB sound card","GPL-3.0"],
+ ["JIANT FM",GH+"juanjiant-bit/JIANT","Juan Ignacio Antonucci","Where murmur's sound card input came from","GPL-3.0"],
+ ["JieLi AC79 SDK","https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK","Zhuhai Jieli Technology","Three start-up files, in the FM-1 version only","Apache-2.0"]]],
+["The instruments were measured from",[
+ ["VSCO 2 CE",GH+"sgossner/VSCO-2-CE","Versilian Studios","Strings, sax and brass, and how a pan flute sounds","CC0"],
+ ["VCSL",GH+"sgossner/VCSL","Versilian Studios","The same instruments","CC0"],
+ ["Salamander Grand Piano",GH+"sfzinstruments/SalamanderGrandPiano","Alexander Holm","The piano. No recordings are included","CC BY 3.0"]]]];
+$("cr").innerHTML=CREDITS.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(([n,u,by,w,c])=>`<li><a href="${u}">${n}</a><span>${w}</span><em>${by}. ${c}</em></li>`).join("")}</ul></div>`).join("");
+
+// ---- the FM-1's controls: fm1-base's numbers for them (include/plat.h)
+const B={FX:0,SEL:1,ENV:2,LFO:3,EDIT:4,GLO:5,HOME:6,SAVE:7,ARP:8,SEQ:9,PLAY:10,REC:11,"OCT-":12,"OCT+":13};
+const SAY={FX:"up to three effects; press again for the slicer",SEL:"holds the note that sounds",ENV:"how notes begin and end; again for the filter, and with ACID once more for its accents",LFO:"moves a setting for you, over and over",EDIT:"snaps to a scale; on the SEQ page, your own beat",GLO:"settings, and how the screen looks",HOME:"back to the main screen",SAVE:"saves a preset, until you close the page",ARP:"turns one note into a pattern",SEQ:"drums and two loops; press again for the mixer",PLAY:"starts and stops the beat and the loops",REC:"four clicks, then it records a loop","OCT-":"lower","OCT+":"higher",
+ MASTER:"volume",SELECT:"how much of the effects you hear; on a page, what you choose",PRESETS:"another sound",ALGORITHM:"another instrument","KNOB 1":"the name on the screen says what it turns","KNOB 2":"the name on the screen says what it turns","KNOB 3":"the filter, or what the screen says","KNOB 4":"the filter, or what the screen says"};
+const ENC={SELECT:0,ALGORITHM:1,PRESETS:2,"KNOB 1":3,"KNOB 2":4,"KNOB 3":5,"KNOB 4":6};
+const WHITE=[0,2,4,6,7,9,11,12,14,16,18,19,21,23,24,26];
+const CODES=["KeyA","KeyW","KeyS","KeyE","KeyD","KeyR","KeyF","KeyG","KeyY","KeyH","KeyU","KeyJ","KeyK","KeyO","KeyL","KeyP","Semicolon"];
+const knob=n=>`<div class="ctl knob" tabindex="0" role="${n==="MASTER"?"slider":"button"}" data-k="${n}" aria-label="${n}: ${SAY[n]}. Turn with the arrow keys">${n}<i></i></div>`;
+const but=n=>`<div class="ctl b" tabindex="0" role="button" data-b="${n}" aria-label="${n}">${n==="PLAY"?"PLAY<br>STOP":n.replace("-","\u2212")}</div>`;
+$("kl").innerHTML=["MASTER","SELECT","PRESETS","ALGORITHM"].map(knob).join("");
+$("kr").innerHTML=["KNOB 1","KNOB 2","KNOB 3","KNOB 4"].map(knob).join("");
+$("oct").innerHTML=["OCT-","OCT+"].map(but).join("");
+$("btn").innerHTML=["FX","SEL","ENV","LFO","EDIT","GLO","HOME","SAVE","ARP","SEQ","PLAY","REC"].map(but).join("");
+const NOTE=["F","F sharp","G","G sharp","A","A sharp","B","C","C sharp","D","D sharp","E"], LET=c=>c==="Semicolon"?"":c.slice(3);
+function keybed(){                                    // one row of 16 white keys, or two of 8
+  const two=matchMedia("(max-width:640px)").matches, n=two?8:16, m=two?8.5:16;
+  $("keys").innerHTML=(two?[0,1]:[0]).map(r=>{
+    const from=WHITE[r*n], to=r*n+n<16?WHITE[r*n+n]:27;let w=0,h="";
+    for(let k=from;k<to;k++){const white=WHITE.includes(k);
+      h+=`<div class="ctl key ${white?"w":"k"}" data-n="${k}" tabindex="-1" role="button" aria-label="${NOTE[k%12]}" style="left:${(white?w+.1:w-.4)*100/m}%"><span>${CODES[k]?LET(CODES[k]):""}</span></div>`;if(white)w++}
+    return `<div class="row" style="--n:${m}">${h}</div>`}).join("");
+  sig="";
+}
+let sig="";
+
+// ---- Tadpole itself
+let X=null,ctx=null,nextT=0,last=0,owed=0,blits=-1,master=2800;
+async function boot(){
+  let i=null;const v=()=>new DataView(i.exports.memory.buffer);
+  const wasi={clock_time_get:(a,b,o)=>{v().setBigUint64(o,0n,true);return 0},fd_write:(a,b,c,o)=>{v().setUint32(o,0,true);return 0},proc_exit(){}};
+  const env=new Proxy(wasi,{get:(t,k)=>k in t?t[k]:()=>0});
+  i=(await WebAssembly.instantiate(Uint8Array.from(atob(WASM),c=>c.charCodeAt(0)),{wasi_snapshot_preview1:env,env})).instance;
+  const x=i.exports;x._initialize&&x._initialize();x.web_master(master);x.web_boot();
+  x.ed_first();                                       // every visit starts with the loop that a new FM-1 has (app/first_loop.h)
+  X=x;
+}
+// before the first touch it runs without sound, by the page's clock; after it, by the sound's
+function sound(){
+  if(!X)return;
+  if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:44100,latencyHint:"interactive"})}catch(e){return}setInterval(pump,12)}
+  if(ctx.state!=="running")ctx.resume().catch(()=>{});
+}
+const N=256;
+function pump(){
+  if(!X||ctx.state!=="running")return;
+  const ahead=document.hidden?1.3:.055;
+  if(nextT<ctx.currentTime)nextT=ctx.currentTime+.02;
+  while(nextT<ctx.currentTime+ahead){
+    X.web_render(N);
+    const b=ctx.createBuffer(2,N,44100),s=ctx.createBufferSource(),m=X.memory.buffer;
+    b.copyToChannel(new Float32Array(m,X.web_out_l(),N),0);b.copyToChannel(new Float32Array(m,X.web_out_r(),N),1);
+    s.buffer=b;s.connect(ctx.destination);s.start(nextT);nextT+=N/44100;
+  }
+}
+const g=$("screen").getContext("2d"),img=g.createImageData(240,240),px=new Uint32Array(img.data.buffer);
+let tone="",toneN=0;
+function frame(t){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.1,(t-last)/1000);last=t;if(!X)return;
+  if(!ctx||ctx.state!=="running"){owed+=dt*44100;while(owed>=512){X.web_render(512);owed-=512}}
+  const bl=X.web_blits();
+  if(bl!==blits){blits=bl;
+    const f=new Uint16Array(X.memory.buffer,X.web_fb(),57600),seen={};
+    for(let i=0;i<57600;i++){const c=(f[i]&255)<<8|f[i]>>8,r=c>>11,G=c>>5&63,b=c&31;px[i]=0xff000000|(b<<3|b>>2)<<16|(G<<2|G>>4)<<8|(r<<3|r>>2)}
+    g.putImageData(img,0,0);
+    for(let y=48;y<176;y+=3)for(const x of[1,238]){const c=px[y*240+x];seen[c]=(seen[c]||0)+1}         // the page takes the screen's two colours
+    const top=Object.entries(seen).sort((a,b)=>b[1]-a[1]).slice(0,2).map(e=>+e[0]).sort((a,b)=>a-b),now=top.join();
+    if(now===tone)toneN=0;else if(++toneN>5||!tone){tone=now;toneN=0;paint(top[0],top[1]??top[0])}
+  }
+  const a=[X.web_lit_buttons(),X.web_dim_buttons(),X.web_lit_keys(),X.web_dim_keys()],s=a.join();
+  if(s!==sig){sig=s;
+    for(const e of document.querySelectorAll(".b")){const b=1<<B[e.dataset.b];e.classList.toggle("lit",!!(a[0]&b));e.classList.toggle("dim",!(a[0]&b)&&!!(a[1]&b))}
+    for(const e of document.querySelectorAll(".key")){const b=1<<e.dataset.n;e.classList.toggle("lit",!!(a[2]&b));e.classList.toggle("dim",!(a[2]&b)&&!!(a[3]&b))}}
+}
+const css=c=>`rgb(${c&255} ${c>>8&255} ${c>>16&255})`,lum=c=>.299*(c&255)+.587*(c>>8&255)+.114*(c>>16&255);
+function paint(a,b){if(lum(a)>lum(b))[a,b]=[b,a];root.style.setProperty("--hue",css(a));root.style.setProperty("--ray",css(b));root.style.setProperty("--on",lum(a)>120?"var(--ink)":"var(--paper)")}
+
+// ---- hands
+const held=new Map();                                 // who holds what: a pointer, a key of the computer, or "L" + name for one that stays down
+const el=(k,v)=>document.querySelector(`[data-${k}="${v}"]`);
+function sync(){let b=0,n=0;const on=new Set;
+  for(const [k,v] of held.values()){if(k==="b")b|=1<<B[v];else n|=1<<v;on.add(el(k,v))}
+  if(X){X.web_buttons(b);X.web_keys(n)}
+  for(const e of document.querySelectorAll(".b,.key"))e.classList.toggle("held",on.has(e))}
+// (the firmware looks every 16 ms: a press lasts at least 60, and a button pressed while a quick one before it is still going waits for that to end)
+let free=0;const press=new Map();
+function down(id,k,v){sound();if(k==="b")tell(v);
+  const now=performance.now(),at=k==="b"?Math.max(now,free):now,p={at,h:[k,v]};press.set(id,p);
+  const go=()=>{held.set(p,p.h);sync()};at>now?setTimeout(go,at-now):go()}
+function up(id){const p=press.get(id);if(!p)return;press.delete(id);
+  const end=Math.max(performance.now(),p.at+60),go=()=>{held.delete(p);sync()};
+  if(p.h[0]==="b")free=Math.max(free,end+30);
+  end>performance.now()?setTimeout(go,end-performance.now()+1):go()}
+const IDLE=matchMedia("(hover:hover)").matches?"Play with the letters A to L, space is PLAY, Z and X change octave. Drag or scroll on a knob. Right-click a button to keep it held.":"Tap the keys. Drag up or down on a knob to turn it.";
+let tellT=0;
+function tell(n,t){$("tell").textContent="";if(n){const b=document.createElement("b");b.textContent=n;$("tell").append(b)}$("tell").append(t||(n?SAY[n]:IDLE));clearTimeout(tellT);tellT=setTimeout(()=>tell(""),n?7000:1e9)}
+const ang={};
+function turn(n,d){if(!X||!d)return;sound();
+  if(n==="MASTER"){master=Math.max(0,Math.min(4096,master+d*110));X.web_master(master);ang[n]=-135+270*master/4096;const e=el("k",n);e.setAttribute("aria-valuemin",0);e.setAttribute("aria-valuemax",100);e.setAttribute("aria-valuenow",Math.round(master/40.96))}
+  else{X.web_enc(ENC[n],d);ang[n]=(ang[n]||0)+d*15}
+  el("k",n).style.setProperty("--a",ang[n]+"deg")}
+const drag=new Map(),fm=$("fm1");
+fm.addEventListener("pointerdown",e=>{const c=e.target.closest(".ctl");if(!c)return;e.preventDefault();sound();
+  const id="p"+e.pointerId,{k,b,n}=c.dataset;
+  if(k){drag.set(id,{k,x:e.clientX,y:e.clientY,rest:0,moved:false});c.classList.add("held");tell(k);fm.setPointerCapture(e.pointerId);return}
+  if(b&&(e.shiftKey||e.button===2)){const L="L"+b;if(press.has(L))up(L);else{down(L,"b",b);tell(b,"stays held; right-click it again to let go")}return}
+  if(b&&press.has("L"+b)){up("L"+b);return}
+  if(e.button)return;
+  down(id,b?"b":"n",b||+n);if(n)fm.setPointerCapture(e.pointerId)});
+addEventListener("pointermove",e=>{const id="p"+e.pointerId,d=drag.get(id);
+  if(d){d.rest+=(e.clientX-d.x)-(e.clientY-d.y);d.x=e.clientX;d.y=e.clientY;const step=d.k==="MASTER"?4:9,s=Math.trunc(d.rest/step);if(s){d.rest-=s*step;d.moved=true;turn(d.k,s)}return}
+  const h=press.get(id)?.h;if(h&&h[0]==="n"){const o=document.elementFromPoint(e.clientX,e.clientY)?.closest(".key");if(o&&+o.dataset.n!==h[1]){h[1]=+o.dataset.n;sync()}}});
+const gone=e=>{const id="p"+e.pointerId,d=drag.get(id);if(d){const c=el("k",d.k),r=c.getBoundingClientRect();if(!d.moved&&e.type==="pointerup")turn(d.k,e.clientX<r.left+r.width/2?-1:1);drag.delete(id);c.classList.remove("held")}up(id)};
+addEventListener("pointerup",gone);addEventListener("pointercancel",gone);
+fm.addEventListener("contextmenu",e=>e.preventDefault());
+let wheel=0;
+fm.addEventListener("wheel",e=>{const c=e.target.closest(".knob");if(!c)return;e.preventDefault();wheel-=(e.deltaMode?e.deltaY*30:e.deltaY);const s=Math.trunc(wheel/40);if(s){wheel-=s*40;tell(c.dataset.k);turn(c.dataset.k,s)}},{passive:false});
+fm.addEventListener("pointerover",e=>{const c=e.target.closest(".knob,.b");if(c&&e.pointerType==="mouse"&&!e.buttons)tell(c.dataset.k||c.dataset.b)});
+addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const c=e.target.closest?.(".ctl"),act=e.code==="Space"||e.code==="Enter";
+  if(c?.dataset.k){const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:5,PageDown:-5}[e.key];if(d){e.preventDefault();turn(c.dataset.k,d);return}}
+  if(act&&c&&!c.dataset.k){e.preventDefault();if(!e.repeat)down("c"+e.code,c.dataset.b?"b":"n",c.dataset.b||+c.dataset.n);return}
+  if(act&&e.target.closest?.("button,a,summary"))return;
+  const n=CODES.indexOf(e.code),b={Space:"PLAY",KeyZ:"OCT-",KeyX:"OCT+",Escape:"HOME"}[e.code];
+  if(n<0&&!b)return;e.preventDefault();if(e.repeat)return;
+  down("c"+e.code,b?"b":"n",b||n)});
+addEventListener("keyup",e=>up("c"+e.code));
+addEventListener("blur",()=>{for(const id of [...press.keys()])up(id)});
+
+function rays(){const s=$("scr").getBoundingClientRect(),t=$("stage").getBoundingClientRect();root.style.setProperty("--ry",s.top-t.top+s.height*.42+"px")}
+addEventListener("resize",rays);
+matchMedia("(max-width:640px)").addEventListener("change",keybed);
+keybed();rays();tell("");turn("MASTER",0);el("k","MASTER").style.setProperty("--a",-135+270*master/4096+"deg");
+boot().then(()=>requestAnimationFrame(frame)).catch(()=>tell("Sorry","Tadpole could not start in this browser. Try a newer Chrome, Edge, Firefox or Safari."));
+}
+</script></body></html>

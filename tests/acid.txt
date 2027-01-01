@@ -1,0 +1,148 @@
+usb unplug
+master 4096
+wait 6000
+expect z 1
+# ACID's accents. Another instrument: ENV has two pages
+expect sound 0
+tap ENV
+expect page 6
+tap ENV
+expect page 12
+tap ENV
+expect page 0
+# ACID: a third. It begins with 1, 4, 7, 11, 14
+turn ALGO 11
+wait 300
+expect sound 15
+expect As 9289
+tap ENV
+tap ENV
+expect page 12
+wait 2600
+shot fen3.png
+tap ENV
+expect page 13
+wait 2600
+shot acc.png
+expect Lb2 3
+expect Lt0 3
+expect Lt2 1
+expect Lt6 3
+# a white key: on, off. A black one: nothing. They do not sing
+key 2 down
+wait 60
+key 2 up
+expect As 9291
+tapkey 6
+expect As 9283
+tapkey 26
+expect As 42051
+tapkey 1
+expect As 42051
+wait 60
+expect Lt2 3
+expect Lt6 1
+expect di 1
+# the knobs are the main screen's
+expect k1 0
+turn K1 10
+turn K2 10
+expect k1 28
+expect k2 88
+wait 60
+shot acc2.png
+# ENV again: the main screen; the octave's buttons and the others go on
+tap ENV
+expect page 0
+# saved with the preset: another one, and back
+tap SAVE
+tap SAVE
+wait 200
+expect di 0
+turn PRESET -1
+wait 200
+expect As 9289
+turn PRESET 1
+wait 200
+expect As 42051
+# HOME held: as it was saved
+tap ENV
+tap ENV
+tap ENV
+tapkey 0
+expect As 42050
+tap HOME
+press HOME
+wait 1400
+release HOME
+expect As 42051
+# snap is its neighbour, and leaves them alone
+expect jo 0
+tap EDIT
+expect jo 1
+expect As 42051
+tap EDIT
+expect jo 0
+# the same for what ENV held switches: nothing on this page
+tap ENV
+tap ENV
+tap ENV
+press ENV
+wait 1200
+release ENV
+wait 60
+expect As 42051
+tap HOME
+# a hard note from a MIDI keyboard
+midi TRS 90 30 64
+wait 40
+expect Ae 0
+midi TRS 80 30 00
+midi TRS 90 30 6E
+wait 40
+expect Ae 1
+midi TRS 80 30 00
+wait 40
+expect Ae 0
+# and a loop has them: the first note on step 1 (it has an accent there anyway), one on step 3, hard, one on step 5, soft; then one slid to, hard
+expect T6 1
+turn PRESET -1
+turn PRESET 1
+tap SEQ
+turn SELECT 1
+turn K1 -2 200
+expect tn 16
+turn SELECT 1
+turn SELECT -1
+wait 100
+tap REC
+wait 2000
+midi TRS 90 30 7F
+wait 125
+midi TRS 80 30 00
+wait 125
+midi TRS 90 32 7F
+wait 125
+midi TRS 80 32 00
+wait 125
+midi TRS 90 34 40
+wait 250
+midi TRS 90 37 7F
+wait 200
+midi TRS 80 34 00
+midi TRS 80 37 00
+wait 3000
+expect te 0
+expect ts 15
+expect ra0 48
+expect ra2 178
+expect ra4 52
+expect ra6 183
+# the page shows its notes, and the loop plays
+wait 400
+shot loop.png
+tap HOME
+tap PLAY
+wait 300
+tap PLAY
+wait 3500

@@ -1,0 +1,65 @@
+tadpole: while a restore over USB waits for its answer SAVE blinks, HOME glows and all else is dark, and all of it while it is written; the simulator's "leds" prints the half lit and the glowing buttons too. Applies after 0006. Tadpole's own lines: MPL-2.0 or GPL-3.0-only, Copyright (C) 2026 twostiffs.
+
+--- a/device/unity.c
++++ b/device/unity.c
+@@ -519,18 +519,25 @@
+     sys_box(0, 92, 240, SYS_S, "RESTORE", C_WHITE, 1);
+     sys_box(0, 124, 240, SYS_S, b, C_HI, 1);
+ }
++static void rs_lights(int on, int home) { plat_lights_mid(0, 0); plat_lights(on ? 1u << B_SAVE : 0u, 0, home ? 1u << B_SAVE | 1u << B_HOME : 0u, 0, 2); }
+ static int rs_ask(void)                             /* SAVE yes, HOME no, playing / 60 s: their own (RS_ASK_*). The hand's buttons only */
+ {
+     uint32_t t0 = fm1_ms, was = plat_buttons() & ~mirror_in_buttons() & ~remote.btn;
++    int blink = -1;
+     rs_screen("RESTORE FROM USB?", "SAVE yes   HOME no");
+     sys_box(0, 156, 240, SYS_S, APP_BACKUP_WHAT, C_GRAY, 1);
+     ann_say("Restore from USB? It " APP_BACKUP_WHAT ". SAVE: yes. HOME: no.", 0, ANN_NOW | ANN_KEEP);
+     while (fm1_ms - t0 < 60000u) {
+         uint32_t b = plat_buttons() & ~mirror_in_buttons() & ~remote.btn, down = b & ~was;
++        const int on = (int)(fm1_ms >> 8 & 1u);
+         fm1_wdt_feed();
+         was = b;
+-        if (down >> B_SAVE & 1u)
++        if (on != blink)                            /* SAVE blinks and HOME glows: nothing else does anything now */
++            rs_lights(blink = on, 1);
++        if (down >> B_SAVE & 1u) {
++            rs_lights(0, 0);                        /* (dark while it is written) */
+             return 1;
++        }
+         if (down >> B_HOME & 1u)
+             return RS_ASK_HOME;
+         if (rs_playing())
+--- a/host/plat_host.c
++++ b/host/plat_host.c
+@@ -260,7 +260,7 @@
+ #endif
+ static uint32_t now_ms, held_btn, held_keys, master = 2048;
+ static int32_t enc_acc[NE];
+-static uint32_t lit_btn, lit_keys, dim_btn, dim_keys;
++static uint32_t lit_btn, lit_keys, dim_btn, dim_keys, half_btn;
+ static uint32_t lights_b, lights_db;    /* plat_lights' buttons as given (PLAY's green apart), and its glow */
+ static int lights_glow;
+ 
+@@ -334,6 +334,7 @@
+ void plat_lights_mid(uint32_t b, uint32_t k)
+ {
+     mid_keys = k & ~lit_keys;
++    half_btn = b & ~lit_btn;
+     mirror_mid(b & ((1u << NB) - 1u), k);
+ }
+ static int glow_on = 1;                 /* the device's button glow (plat_glow) */
+@@ -3440,6 +3441,14 @@
+             for (i = 0; i < NB; i++)
+                 if (lit_btn >> i & 1u)
+                     printf(" %s", BTN_N[i]);
++            printf(" | half");
++            for (i = 0; i < NB; i++)
++                if (half_btn >> i & 1u)
++                    printf(" %s", BTN_N[i]);
++            printf(" | glow");
++            for (i = 0; i < NB; i++)
++                if ((dim_btn & ~half_btn) >> i & 1u)
++                    printf(" %s", BTN_N[i]);
+             printf(" | white ");
+             for (i = 0; i < 16; i++)
+                 printf("%c", (lit_keys >> HOST_WHITE_K[i] & 1u) ? '#' : ((dim_keys | mid_keys) >> HOST_WHITE_K[i] & 1u) ? '+' : '.');

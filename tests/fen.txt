@@ -1,0 +1,100 @@
+# the filter's envelope: ENV, and ENV again; nothing until its AMOUNT is turned up. PUMP; SPLIT
+usb unplug
+master 4096
+wait 6000
+expect z 1
+turn PRESET -1
+expect preset 17
+expect differs 0
+tap ENV
+expect page 6
+wait 100
+shot a_amp.png
+tap ENV
+expect page 12
+expect e5 0
+expect e6 40
+expect e7 0
+expect e8 0
+wait 100
+shot b_rest.png
+spin K4 60
+wait 800
+expect e8 60
+expect differs 1
+spin K1 30
+wait 500
+expect e5 30
+spin K2 20
+wait 500
+expect e6 60
+spin K3 25
+wait 500
+expect e7 25
+wait 2500
+shot c_set.png
+key 5 down
+wait 300
+shot d_sounds.png
+wait 500
+key 5 up
+tap ENV
+expect page 0
+# ENV held switches the page you are on
+tap ENV
+tap ENV
+expect wn 43
+press ENV
+wait 1100
+release ENV
+expect wn 11
+wait 60
+shot e_off.png
+press ENV
+wait 1100
+release ENV
+expect wn 43
+tap HOME
+# saved with the preset, and there when the power was gone
+tap SAVE
+tap SAVE
+wait 4000
+expect npre 34
+expect differs 0
+turn PRESET -1
+expect e8 0
+turn PRESET 1
+expect e8 60
+tap HOME
+reboot
+wait 4000
+expect e5 30
+expect e6 60
+expect e7 25
+expect e8 60
+# PUMP: EDIT held in the mixer, K1; kept between 0 and 100; a tap of EDIT does nothing
+tap SEQ
+tap SEQ
+expect Mo 1
+expect Mu 0
+wait 60
+shot f_mixer.png
+press EDIT
+spin K1 45
+wait 600
+shot g_pump_box.png
+release EDIT
+expect Mu 45
+wait 2000
+shot h_mixer_pump.png
+press EDIT
+spin K1 -90
+wait 900
+release EDIT
+expect Mu 0
+press EDIT
+spin K1 120
+wait 1300
+release EDIT
+expect Mu 100
+tap HOME

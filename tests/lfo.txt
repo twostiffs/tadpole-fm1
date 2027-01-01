@@ -1,0 +1,102 @@
+usb unplug
+master 4096
+wait 6000
+expect z 1
+expect l1 0
+tap LFO
+expect page 4
+wait 200
+shot l0_empty.png
+turn K1 1
+expect l1 1
+spin K2 12
+wait 240
+expect la 62
+wait 100
+shot l1_sax.png
+turn K3 -3
+expect lr 1
+expect lh 25
+turn K3 1
+expect lh 50
+turn K4 2
+expect ls 2
+wait 100
+shot l2_up.png
+tap EDIT
+expect lf 1
+expect lh 49
+wait 100
+shot l3_free.png
+spin K3 5
+wait 400
+expect lh 66
+tap EDIT
+expect lf 0
+expect lr 2
+# the second one, on an effect
+turn SELECT 1
+turn K1 9
+expect l2 7
+turn K1 -9
+expect l2 0
+turn K1 1
+turn K1 1
+turn K1 1
+expect l2 3
+turn K1 1
+turn K1 1
+expect l2 5
+turn K1 1
+expect l2 6
+wait 100
+shot l4_two.png
+expect differs 1
+key 9 down
+wait 1500
+shot l5_play.png
+key 9 up
+tap SAVE
+wait 100
+shot l6_save.png
+tap HOME
+press SAVE
+wait 900
+release SAVE
+tap SAVE
+expect preset 34
+turn PRESET -16
+expect preset 18
+expect l1 0
+turn PRESET 16
+expect preset 34
+expect l1 1
+expect l2 6
+wait 5000
+reboot
+wait 2200
+wait 1500
+expect l1 1
+expect l2 6
+expect differs 0
+# the effect goes: nothing for it to move, till one is there again
+tap FX
+turn K1 -4
+wait 100
+tap LFO
+turn SELECT 1
+shot l7_gone.png
+# tempo: both follow
+press PLAY
+wait 200
+turn K1 1
+expect bpm 121
+release PLAY
+turn SELECT -1
+expect lh 50
+tap GLO
+turn SELECT 1
+turn K1 1
+tap LFO
+wait 100
+shot l8_dark.png

@@ -1,0 +1,1082 @@
+# presets: 0120
+usb unplug
+master 4096
+wait 6000
+expect z 1
+expect npre 33
+expect sy 1
+turn PRESET 3
+turn PRESET -1
+expect preset 20
+expect no 1
+tap FX
+spin K2 20
+wait 400
+expect x1 60
+turn K3 1
+spin K4 -12
+wait 240
+turn SELECT 2
+turn K1 13
+spin K2 -16
+wait 320
+expect f3 10
+expect x1 34
+tap EDIT
+expect no 1
+turn SELECT -1
+tap EDIT
+expect no 1
+turn SELECT -1
+tap EDIT
+expect no 0
+wait 100
+shot a_free.png
+expect differs 1
+press SAVE
+wait 900
+release SAVE
+wait 100
+shot b_save_new.png
+tap SAVE
+expect preset 34
+expect differs 0
+turn PRESET -1
+expect preset 33
+expect no 1
+expect f1 10
+turn PRESET 1
+expect no 0
+expect f3 10
+expect differs 0
+wait 4000
+reboot
+wait 2200
+wait 1500
+expect preset 34
+expect no 0
+expect f3 10
+expect differs 0
+turn PRESET -33
+expect no 1
+tap SAVE
+wait 11000
+shot c_not_saved.png
+expect page 1
+expect mbpm 0
+expect bpm 120
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+expect mbpm 100
+expect sy 1
+shot d_auto_found.png
+tap GLO
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+turn SELECT 1
+turn SELECT 1
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+shot e_auto_row.png
+tap GLO
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+wait 1300
+shot f_stopped.png
+expect mbpm 0
+expect bpm 100
+press PLAY
+press REC
+wait 40
+release REC
+wait 456
+press REC
+wait 40
+release REC
+release PLAY
+expect bpm 120
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+expect mbpm 125
+tap GLO
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+midi USB F8 00 00
+wait 18
+shot g_usb.png
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+midi USB F8 00 00
+midi TRS F8 00 00
+wait 16
+expect mbpm 125
+wait 1500
+expect bpm 125
+turn K1 -1
+expect sy 0
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+wait 1500
+expect bpm 125
+turn K1 1
+expect sy 1
+wait 200
+expect bpm 125
+turn K1 1
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+midi TRS F8 00 00
+wait 23
+wait 1500
+expect sy 2
+expect mbpm 100
+expect bpm 125
+turn K1 -1
+wait 100
+expect bpm 100
+wait 9000
+reboot
+wait 2200
+wait 1000
+expect sy 1
+expect bpm 100

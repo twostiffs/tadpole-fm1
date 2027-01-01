@@ -1,0 +1,56 @@
+usb unplug
+master 4096
+wait 6000
+# PLAY: all from their first step, wherever in the beat a loop was recorded, and however long it was made later
+expect z 1
+tap SEQ
+tap PLAY
+wait 2700
+turn SELECT 1
+wait 60
+expect tn 16
+tap REC
+wait 1630
+key 5 down
+wait 1000
+key 5 up
+wait 100
+key 5 down
+wait 200
+key 5 up
+wait 700
+key 5 down
+wait 200
+key 5 up
+wait 2700
+expect ts 0
+expect te 0
+turn K1 2 200
+expect tn 64
+wait 1300
+tap PLAY
+wait 700
+tap PLAY
+wait 150
+expect tl 1
+expect tf 1
+# at once again: PLAY twice
+wait 2000
+tap PLAY
+tap PLAY
+wait 150
+expect tl 1
+expect tf 1
+# out of a slot too
+tap SAVE
+tap SAVE
+wait 500
+tap PLAY
+tap SAVE
+turn SELECT 1
+expect Jd 1
+tap SAVE
+wait 60
+tap PLAY
+wait 150
+expect tl 1

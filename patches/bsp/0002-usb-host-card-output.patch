@@ -1,0 +1,217 @@
+tadpole: a USB sound card's output (host isochronous OUT on EP1). Applies after 0001. Tadpole's own lines: MPL-2.0 or GPL-3.0-only, Copyright (C) 2026 twostiffs.
+
+diff -ruN da/x/bsp/chip/usb_host.c db/x/bsp/chip/usb_host.c
+--- a/chip/usb_host.c	2026-12-25 23:30:28.165734976 +0100
++++ b/chip/usb_host.c	2026-12-25 23:30:28.190547060 +0100
+@@ -189,6 +189,18 @@
+ }
+ 
+ #if UH_AUDIO
++/* (tadpole) the way out: the app's sound to the sound card's headphone jack. The render writes frames at the card's
++ * rate into a ring (uh_card_play), kept near UC_TGT full; TIMER5 sends a packet each USB frame (uh_audio_tx). */
++#define UC_N 1024u                                      /* frames; a power of two */
++#define UC_TGT (HALF_FRAMES * 2u)                       /* full, just after a render: a render's worth and some slack */
++static uint32_t uc_ring[UC_N], uc_pkt[48];
++static volatile uint32_t uc_w, uc_r;
++static uh_play_t uc;                                    /* the card's playback endpoint; found 0: it has none */
++static volatile uint8_t uc_on;                          /* the app sends its sound there */
++static uint8_t uc_go, uc_tenth;
++static float uc_pos;
++static int32_t uc_last[2];
++static volatile uint32_t uc_sent, uc_dry;
+ /* (murmur) a control transfer with a short OUT data stage (SET_CUR: an audio interface's sample rate): SETUP, the
+  * data, the status (a zero-length IN). 0 done, < 0 a stall / error / timeout. After JIANT FM V10.53's uh_ctl_out */
+ static int uh_ctl_out(uint8_t addr, uint8_t rt, uint8_t rq, uint16_t val, uint16_t idx, const uint8_t *data,
+@@ -245,6 +257,12 @@
+     m->in_mps = a.mps;
+     uh.aud = a.ch;
+     uh.aud_r48 = a.r48;
++    if (uh_parse_play(uh_cfg, total, a.r48, &uc)) {     /* (tadpole) its way out, too; one that refuses is left out */
++        if (uh_ctl(addr, 0x01, 11, uc.alt, uc.iface, 0, 0, mps) < 0)
++            uc.found = 0;
++        else if (uc.setf)
++            uh_ctl_out(addr, 0x22, 1, 0x0100, uc.ep, uc.r48 ? F48 : F441, 3);
++    }
+     return 1;
+ }
+ #endif
+@@ -313,6 +331,7 @@
+         return depth == 0u ? uh_hub_probe(addr, mps, uh_cfg[5], m) : 0;
+ #if UH_AUDIO
+     uh.aud = 0;
++    uc.found = 0;
+     if (uh_probe_audio(addr, mps, total, m)) {          /* (murmur) an audio input first, even on an interface that
+                                                          * has MIDI too: one IN endpoint is hosted at a time */
+ #if FELUCCA_USB_HOST_NAME
+@@ -434,6 +453,18 @@
+         sie_wr(S_TXTYPE, (uint32_t)(m->out_type << 4 | m->out_ep));
+         sie_wr(S_TXINTERVAL, m->out_type == 3u ? m->out_interval : 0u);
+     }
++#if UH_AUDIO
++    if (uh.aud && uc.found) {                           /* (tadpole) EP1's transmit half: isochronous, every frame */
++        uc_w = uc_r = 0;
++        uc_go = uc_tenth = 0;
++        fm1_usb_ep_txbuf(1, uc_pkt);
++        sie_wr(S_TXMAXP, 0xFF);
++        sie_wr(S_TXCSR1, 0x48);
++        sie_wr(S_TXCSR2, 0x20);
++        sie_wr(S_TXTYPE, (uint32_t)(1u << 4 | uc.ep));
++        sie_wr(S_TXINTERVAL, 1u);
++    }
++#endif
+     fm1_usb_ep_enable(1u << 1);
+     uh.errors = 0;
+     uh.fault = 0;
+@@ -708,6 +739,78 @@
+     if ((csr & 0x0Cu) || !(csr & 0x20u))
+         sie_wr(S_RXCSR1, 0x20u);                        /* (an isochronous error: that frame's packet is lost) */
+ }
++/* (tadpole) TIMER5: the card's next packet, once the last one is gone. Never waits, never a fault: a lost packet is a
++ * millisecond of sound. INDEX is 1 */
++static void uh_audio_tx(void)
++{
++    uint32_t n, i, r = uc_r, have;
++    if (!uc.found || !uc_on || (sie_rd(S_TXCSR1) & 0x03u))
++        return;
++    n = 48u;
++    if (!uc.r48) {                                      /* 44.1 a millisecond */
++        n = 44u;
++        if (++uc_tenth >= 10u) { uc_tenth = 0; n = 45u; }
++    }
++    have = uc_w - r;
++    if (!uc_go && have >= UC_TGT)
++        uc_go = 1;
++    if (uc_go && have < n) {                            /* ran dry: silence until it is full again */
++        uc_go = 0;
++        uc_dry++;
++    }
++    for (i = 0; i < n; i++)
++        uc_pkt[i] = uc_go ? uc_ring[(r + i) & (UC_N - 1u)] : 0u;
++    if (uc_go) {
++        RING_PUBLISH();
++        uc_r = r + n;
++    }
++    uc_sent++;
++    fm1_usb_ep_send(1, uc_pkt, n * 4u);
++    sie_wr(S_TXCSR1, 0x01u);
++}
++/* the audio render: n frames (stereo, 24-bit) to the card; lr 0: no more. 1: they went there */
++static uint32_t uh_card_out(void) { return uh.run && uh.aud && uc.found; }
++static int uh_card_play(const int32_t *lr, uint32_t n)
++{
++    uint32_t w = uc_w, fill = w - uc_r, i;
++    float step, pos = uc_pos, e;
++    if (!lr || !uh_card_out()) {
++        uc_on = 0;
++        return 0;
++    }
++    if (!uc_on) {
++        uc_r = w = uc_w = 0;
++        fill = 0;
++        uc_go = 0;
++        pos = 0;
++        uc_last[0] = uc_last[1] = 0;
++        RING_PUBLISH();
++        uc_on = 1;
++    }
++    /* the ring's fill trims the rate: the card runs on the USB's clock, the render on the audio's */
++    e = uc_go ? ((float)fill + (float)n * (uc.r48 ? 1.088f : 1.0f) - (float)UC_TGT) * 0.00002f : 0.0f;
++    e = e > 0.004f ? 0.004f : e < -0.004f ? -0.004f : e;
++    step = (uc.r48 ? 44117.647f / 48000.0f : 44117.647f / 44100.0f) * (1.0f + e);
++    for (i = 0; i < n; i++) {
++        const int32_t l = lr[2u * i] >> 8, r = lr[2u * i + 1u] >> 8;
++        while (pos < 1.0f) {
++            int32_t a = uc_last[0] + (int32_t)((float)(l - uc_last[0]) * pos);
++            int32_t b = uc_last[1] + (int32_t)((float)(r - uc_last[1]) * pos);
++            a = a > 32767 ? 32767 : a < -32768 ? -32768 : a;
++            b = b > 32767 ? 32767 : b < -32768 ? -32768 : b;
++            if (w - uc_r < UC_N)
++                uc_ring[w++ & (UC_N - 1u)] = ((uint32_t)a & 0xFFFFu) | (uint32_t)b << 16;
++            pos += step;
++        }
++        pos -= 1.0f;
++        uc_last[0] = l;
++        uc_last[1] = r;
++    }
++    uc_pos = pos;
++    RING_PUBLISH();
++    uc_w = w;
++    return 1;
++}
+ #endif
+ 
+ /* (murmur) TIMER5, nested in the audio render: an audio interface's packets cannot wait for the render to end (one a
+@@ -726,6 +829,7 @@
+     if (csr & 0x40u)
+         return;                                         /* (a stall: uh_poll's, outside the render) */
+     uh_audio_rx(csr);
++    uh_audio_tx();                                      /* (tadpole) */
+ #endif
+ }
+ 
+@@ -749,6 +853,7 @@
+ #if UH_AUDIO
+     if (uh.aud) {                                       /* (murmur) an audio interface: its packet (uh_audio_rx) */
+         uh_audio_rx(csr);
++        uh_audio_tx();                                  /* (tadpole) */
+         return;
+     }
+ #endif
+diff -ruN da/x/bsp/chip/usb_host_desc.h db/x/bsp/chip/usb_host_desc.h
+--- a/chip/usb_host_desc.h	2026-12-25 23:30:28.165757459 +0100
++++ b/chip/usb_host_desc.h	2026-12-25 23:30:28.190588382 +0100
+@@ -102,6 +102,54 @@
+     uint16_t mps;
+ } uh_aud_t;
+ 
++/* (tadpole) the same card's way out: the first alternate setting with an isochronous OUT endpoint, PCM type I, 16-bit
++ * stereo, at 44.1 or 48 kHz; the rate `want48` (the input's: some cards have one clock for both) is taken where the card
++ * has it. mps must hold the largest packet we send (45 or 48 frames) */
++typedef struct { uint8_t found, iface, alt, ep, setf, r48; } uh_play_t;
++static int uh_parse_play(const uint8_t *d, uint32_t len, uint32_t want48, uh_play_t *p)
++{
++    uint32_t i = 0;
++    uint8_t as = 0, h44 = 0, h48 = 0, setf = 0, iface = 0, alt = 0;
++    *p = (uh_play_t){0};
++    while (i + 2u <= len) {
++        uint32_t l = d[i];
++        if (l < 2u || i + l > len)
++            break;
++        if (d[i + 1] == 4u && l >= 9u) {
++            as = d[i + 5] == 1u && d[i + 6] == 2u && d[i + 3] != 0u;
++            iface = d[i + 2];
++            alt = d[i + 3];
++            h44 = h48 = 0;
++        } else if (d[i + 1] == 0x24u && l >= 8u && as && d[i + 2] == 2u) {
++            uint32_t ft = d[i + 7], k;
++            h44 = h48 = 0;
++            setf = ft != 1u;
++            if (d[i + 3] == 1u && d[i + 4] == 2u && d[i + 5] == 2u && d[i + 6] == 16u) {
++                if (!ft && l >= 14u) {
++                    uint32_t lo = d[i + 8] | d[i + 9] << 8 | (uint32_t)d[i + 10] << 16;
++                    uint32_t hi = d[i + 11] | d[i + 12] << 8 | (uint32_t)d[i + 13] << 16;
++                    h44 = lo <= 44100u && hi >= 44100u;
++                    h48 = lo <= 48000u && hi >= 48000u;
++                }
++                for (k = 0; ft && k < ft && 8u + 3u * k + 3u <= l; k++) {
++                    uint32_t f = d[i + 8 + 3 * k] | d[i + 9 + 3 * k] << 8 | (uint32_t)d[i + 10 + 3 * k] << 16;
++                    h44 |= f == 44100u;
++                    h48 |= f == 48000u;
++                }
++            }
++        } else if (d[i + 1] == 5u && l >= 7u && as && (h44 || h48)) {
++            uint8_t ea = d[i + 2], r48 = (uint8_t)(want48 ? h48 : !h44);
++            uint32_t mps = (uint32_t)(d[i + 4] | d[i + 5] << 8) & 0x7FFu;
++            if (!(ea & 0x80u) && (ea & 15u) && (d[i + 3] & 3u) == 1u && mps >= (r48 ? 192u : 180u)) {
++                *p = (uh_play_t){1, iface, alt, (uint8_t)(ea & 15u), setf, r48};
++                return 1;
++            }
++        }
++        i += l;
++    }
++    return 0;
++}
++
+ static int uh_parse_uac(const uint8_t *d, uint32_t len, uh_aud_t *a)
+ {
+     uint32_t i = 0;

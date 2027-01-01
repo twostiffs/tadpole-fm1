@@ -1,0 +1,75 @@
+usb unplug
+master 4096
+wait 6000
+expect z 1
+# the right side of the main screen: 1 the arp, 2 the slicer, 4 held notes, 8 the tracks play
+expect wr 0
+press ARP
+wait 1100
+release ARP
+wait 100
+expect wr 1
+wait 2500
+shot t0_arp.png
+tap FX
+tap FX
+expect page 5
+press FX
+wait 1100
+release FX
+expect page 5
+tap FX
+expect page 0
+wait 100
+expect wr 3
+midi TRS 90 40 60
+wait 100
+tap SEL
+wait 50
+midi TRS 80 40 00
+wait 2500
+expect wr 7
+expect jh 1
+shot t1_all.png
+spin K3 -2
+wait 95
+wait 200
+shot t2_knob.png
+# and METER
+tap GLO
+turn SELECT 1
+turn K1 1
+tap GLO
+expect th 3
+expect wr 7
+wait 2500
+shot t4_dark.png
+# let go, and off again
+tap SEL
+wait 300
+expect wr 3
+press ARP
+wait 1100
+release ARP
+wait 100
+expect wr 2
+wait 2500
+shot t5_slicer.png
+tap FX
+tap FX
+expect page 5
+press FX
+wait 1100
+release FX
+expect page 5
+tap FX
+expect page 0
+wait 100
+expect wr 0
+wait 2500
+shot t6_dark_none.png
+tap PLAY
+wait 100
+expect wr 0
+wait 2500
+shot t7_plays.png

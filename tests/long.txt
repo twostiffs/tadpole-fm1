@@ -1,0 +1,170 @@
+# LONG: the last row on the SEQ page. Recorded beside a beat and a loop, played back with them, off and on, full, emptied
+usb unplug
+master 4096
+wait 6000
+expect z 1
+tap SEQ
+expect Ln 0
+turn K1 1
+turn SELECT 1
+turn K1 -2 200
+expect tn 16
+tap REC
+wait 2100
+expect te 1
+key 0 down
+wait 200
+key 0 up
+wait 2300
+expect te 0
+expect Rn 1
+turn SELECT 1
+turn SELECT 1
+expect tt 3
+wait 100
+shot a_empty.png
+# K1: there is nothing yet
+turn K1 1
+expect Lo 0
+# REC: a count of four, then as long as you like
+tap REC
+expect te 0
+wait 4200
+expect te 1
+key 5 down
+wait 400
+key 5 up
+wait 100
+key 9 down
+wait 300
+key 9 up
+wait 2000
+spin K1 1
+wait 500
+tap HOME
+wait 200
+shot b_home_rec.png
+spin K2 10
+wait 300
+key 12 down
+wait 300
+key 12 up
+tap SEQ
+wait 200
+shot c_rec.png
+wait 1000
+tap REC
+wait 60
+expect te 0
+expect Lo 1
+expect Lu 1
+# by itself, with the next round; the keys are off while it plays, and K1 OFF gives them back
+expect Lw 1
+expect Lp 0
+wait 100
+shot d_there.png
+wait 2100
+expect Lw 0
+expect Lp 1
+expect to 1
+shot d_plays.png
+turn K1 -1
+wait 60
+expect Lp 0
+expect Lo 0
+turn K1 1
+wait 60
+expect Lo 1
+tap PLAY
+wait 200
+expect to 0
+expect Lp 0
+# PLAY: it plays, the keys are locked, and say so
+tap PLAY
+wait 300
+expect to 1
+expect Lp 1
+expect Lk 0
+expect Lb1 0
+key 7 down
+wait 100
+expect Lk 1
+expect Lt7 0
+shot e_locked.png
+key 7 up
+wait 2000
+expect Lk 0
+midi TRS 90 40 60
+wait 100
+expect Lk 1
+midi TRS 80 40 00
+wait 1800
+tap HOME
+wait 200
+shot f_home_plays.png
+tap SEQ
+# K1: off, and you can play; on: with the next round
+turn K1 -1
+wait 60
+expect Lo 0
+expect Lp 0
+key 7 down
+wait 100
+expect Lk 0
+expect Lt7 3
+key 7 up
+turn K1 1
+wait 60
+expect Lo 1
+expect Lw 1
+expect Lp 0
+wait 2100
+expect Lw 0
+expect Lp 1
+# REC while it plays: the padlock too; with it off: it is taken, hold REC
+tap REC
+wait 60
+expect Lk 1
+expect tc 0
+turn K1 -1
+wait 1600
+tap REC
+wait 60
+expect te 0
+expect tc 0
+shot g_taken.png
+# a loop is recorded: LONG goes off, as you play it
+tap PLAY
+turn K1 1
+wait 60
+expect Lo 1
+turn SELECT -1
+tap REC
+wait 2200
+expect te 1
+expect Lp 0
+expect Lo 0
+tap REC
+wait 200
+turn SELECT 1
+# the mixer's third strip
+tap SEQ
+wait 60
+shot h_mixer.png
+tap SEQ
+tap SEQ
+# REC held: EDIT empties it
+press REC
+wait 500
+shot i_box.png
+tap EDIT
+wait 60
+release REC
+expect Ln 0
+expect Lo 0
+expect tt 3
+tap PLAY
+wait 300
+tap PLAY
+wait 200
+expect Lp 0
