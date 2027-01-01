@@ -160,7 +160,6 @@ async function boot(){
   const env=new Proxy(wasi,{get:(t,k)=>k in t?t[k]:()=>0});
   i=(await WebAssembly.instantiate(Uint8Array.from(atob(WASM),c=>c.charCodeAt(0)),{wasi_snapshot_preview1:env,env})).instance;
   const x=i.exports;x._initialize&&x._initialize();x.web_master(master);x.web_boot();
-  x.ed_first();                                       // every visit starts with the loop that a new FM-1 has (app/first_loop.h)
   X=x;
 }
 // before the first touch it runs without sound, by the page's clock; after it, by the sound's
